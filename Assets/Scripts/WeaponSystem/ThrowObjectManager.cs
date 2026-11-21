@@ -8,6 +8,7 @@ public class ThrowObjectManager : MonoBehaviour
     [SerializeField] private GameObject _objectToLaunch;
     [SerializeField] private float waitToInstantiate = .4f;
     [SerializeField] private float waitToDestroy = 5f;
+    [SerializeField] private ThrowSliderManager sliderManager;
     private Rigidbody rb;
     private ObjectToLaunch objectToLaunch;
     private bool canInstantiate = true;
@@ -55,6 +56,8 @@ public class ThrowObjectManager : MonoBehaviour
         newRb.useGravity = true;
         newObj.GetComponent<Collider>().isTrigger = false;
         Destroy(newObj, waitToDestroy);
+
+        StartCoroutine(sliderManager.FillSlider(waitToInstantiate));
 
         yield return new WaitForSeconds(waitToInstantiate);
         canInstantiate = true;
