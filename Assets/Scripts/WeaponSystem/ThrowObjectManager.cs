@@ -1,12 +1,16 @@
 using UnityEngine;
 using UnityEngine.PlayerLoop;
+using System.Collections;
 
 public class ThrowObjectManager : MonoBehaviour
 {
     [SerializeField] private PlayerInputManager inputManager;
     [SerializeField] private GameObject _objectToLaunch;
+    [SerializeField] private float waitToInstantiate = .4f;
+    [SerializeField] private float waitToDestroy = 5f;
     private Rigidbody rb;
     private ObjectToLaunch objectToLaunch;
+    private bool canInstantiate = true;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -33,15 +37,26 @@ public class ThrowObjectManager : MonoBehaviour
     }
 
     // Update is called once per frame
-    void FixedUpdate()
+    void Update()
     {
-        if (inputManager.isAttacking && !objectToLaunch.hasBeenLaunched)
+        if (inputManager.isAttacking && canInstantiate)
         {
-            objectToLaunch.HasBeenLaunched();
-            rb.AddForce(Vector3.forward * objectToLaunch.GetLaunchForce() * Time.fixedDeltaTime, ForceMode.Impulse);
-            rb.useGravity = true;
-            _objectToLaunch.transform.parent = null;
-            _objectToLaunch.GetComponent<Collider>().isTrigger = false;
+            StartCoroutine(ThrowObject(_objectToLaunch, objectToLaunch.transform.position, objectToLaunch.transform.rotation));
         }
+    }
+
+    private IEnumerator ThrowObject(GameObject obj, Vector3 pos, Quaternion rot)
+    {
+        canInstantiate = false;
+
+        GameObject newObj = Instantiate<GameObject>(obj, pos, rot);
+        Rigidbody newRb = newObj.GetComponent<Rigidbody>();
+        newRb.AddForce(Camera.main.transform.forward * objectToLaunch.GetLaunchForce() * Time.fixedDeltaTime, ForceMode.Impulse);
+        newRb.useGravity = true;
+        newObj.GetComponent<Collider>().isTrigger = false;
+        Destroy(newObj, waitToDestroy);
+
+        yield return new WaitForSeconds(waitToInstantiate);
+        canInstantiate = true;
     }
 }
