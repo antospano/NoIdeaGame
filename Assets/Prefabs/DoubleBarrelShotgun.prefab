@@ -122,7 +122,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af4eb3f1d88c64957a449965166b37e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectToLaunch
-  throwForce: 1500
+  throwForce: 2000
+  waitToInstantiate: 0.4
 --- !u!136 &2252941765442173190
 CapsuleCollider:
   m_ObjectHideFlags: 0

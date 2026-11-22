@@ -6,6 +6,7 @@ public class PlayerController : MonoBehaviour
     [field: SerializeField] public PlayerConfig playerConfig { get; private set; }
     [SerializeField] private PlayerInputManager playerInput;
     [SerializeField] private PlayerStateManager stateManager;
+    [SerializeField] private Animator animator;
     [SerializeField, Range(1f, 100f)] private float lookInputAirMovementDivider = 50f;
     private Vector3 movement;
     private float speed;
@@ -13,7 +14,6 @@ public class PlayerController : MonoBehaviour
     private float xMovement = 0;
     private float yMovement = 0;
     
-
     void Update()
     {
         transform.rotation = Quaternion.Euler(0f, Camera.main.transform.eulerAngles.y, 0f);
@@ -24,6 +24,9 @@ public class PlayerController : MonoBehaviour
             speed = playerConfig.walkSpeed;
             verticalSpeed = 0;
             playerInput.SetLerpSpeed(playerConfig.lerpSpeed.max);
+
+            bool isMoving = playerInput._moveInput != Vector2.zero;
+            animator.SetBool("isRunning", isMoving);
             break;
 
             case PlayerState.isOnAir:
@@ -34,6 +37,7 @@ public class PlayerController : MonoBehaviour
             
             case PlayerState.isJumping:
             verticalSpeed = playerConfig.jumpSpeed;
+            animator.SetTrigger("Jump");
             break;
         }
     }
