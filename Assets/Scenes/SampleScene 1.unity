@@ -457,7 +457,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4680309716843857385, guid: 2f85b3add900d42388107f0af4e24c1f, type: 3}
       propertyPath: m_Name
-      value: Zombie (2)
+      value: Zombie 2
       objectReference: {fileID: 0}
     - target: {fileID: 5456142075361353555, guid: 2f85b3add900d42388107f0af4e24c1f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1197,7 +1197,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4680309716843857385, guid: 2f85b3add900d42388107f0af4e24c1f, type: 3}
       propertyPath: m_Name
-      value: Zombie (1)
+      value: Zombie 1
       objectReference: {fileID: 0}
     - target: {fileID: 5456142075361353555, guid: 2f85b3add900d42388107f0af4e24c1f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1373,6 +1373,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2252941765442173190, guid: 8d7776c846c1940c9975e5435caee156, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2252941765442173190, guid: 8d7776c846c1940c9975e5435caee156, type: 3}
       propertyPath: m_IsTrigger
       value: 1
       objectReference: {fileID: 0}
@@ -1434,7 +1438,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4376587491899617315, guid: 8d7776c846c1940c9975e5435caee156, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7182874468103601499, guid: 8d7776c846c1940c9975e5435caee156, type: 3}
       propertyPath: m_Enabled
@@ -1678,11 +1682,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5167586877583114804, guid: 0a2ab861de0cc4007a6b42f911de12a6, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5167586877583114804, guid: 0a2ab861de0cc4007a6b42f911de12a6, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5167586877583114804, guid: 0a2ab861de0cc4007a6b42f911de12a6, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
       objectReference: {fileID: 0}
     - target: {fileID: 5351881990712392110, guid: 0a2ab861de0cc4007a6b42f911de12a6, type: 3}
       propertyPath: m_IsTrigger
@@ -1747,30 +1755,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5167586877583114804, guid: 0a2ab861de0cc4007a6b42f911de12a6, type: 3}
       insertIndex: 4
       addedObject: {fileID: 1351704527253749514}
-    - targetCorrespondingSourceObject: {fileID: 5167586877583114804, guid: 0a2ab861de0cc4007a6b42f911de12a6, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1351704527253749513}
   m_SourcePrefab: {fileID: 100100000, guid: 0a2ab861de0cc4007a6b42f911de12a6, type: 3}
 --- !u!4 &1351704527253749510 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5547630234540415118, guid: 0a2ab861de0cc4007a6b42f911de12a6, type: 3}
   m_PrefabInstance: {fileID: 1351704527253749509}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1351704527253749513
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 968291236}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: af4eb3f1d88c64957a449965166b37e3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObjectToThrow
-  throwForce: 2000
-  damage: 5
-  waitToInstantiate: 0.2
 --- !u!54 &1351704527253749514
 Rigidbody:
   m_ObjectHideFlags: 0

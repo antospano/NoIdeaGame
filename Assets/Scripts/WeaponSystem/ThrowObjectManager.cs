@@ -31,6 +31,7 @@ public class ThrowObjectManager : MonoBehaviour
         canInstantiate = false;
 
         GameObject newObj = Instantiate<GameObject>(obj, pos, rot);
+        newObj.tag = "Object";
         ObjectToThrow objComponent = newObj.GetComponent<ObjectToThrow>();
         Rigidbody newRb = newObj.GetComponent<Rigidbody>();
         newRb.AddForce(Camera.main.transform.forward * objComponent.GetThrowForce() * Time.fixedDeltaTime, ForceMode.Impulse);

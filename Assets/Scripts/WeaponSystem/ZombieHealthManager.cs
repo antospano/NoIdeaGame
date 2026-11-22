@@ -16,7 +16,8 @@ public class ZombieHealthManager : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.GetComponent<ObjectToThrow>() != null)
+        ObjectToThrow _other = other.GetComponent<ObjectToThrow>();
+        if (_other != null && _other.tag == "Object")
         {
             health -= other.GetComponent<ObjectToThrow>().GetObjectDamage();
             GameObject particle = Instantiate<GameObject>(deathParticle, transform.position, transform.rotation);
