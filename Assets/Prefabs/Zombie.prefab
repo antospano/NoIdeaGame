@@ -56,6 +56,10 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: aff9b947358124b0facb7e9d0352306d, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 7c44ee4856819487fa1a03bed4ee8aeb, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8417361359673230750, guid: 7c44ee4856819487fa1a03bed4ee8aeb, type: 3}
       propertyPath: 'm_Materials.Array.data[4]'
       value: 
@@ -66,17 +70,31 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7c44ee4856819487fa1a03bed4ee8aeb, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8005586917572366079}
+      addedObject: {fileID: 1328173985820290938}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7c44ee4856819487fa1a03bed4ee8aeb, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1328173985820290938}
+      addedObject: {fileID: -4529983183869365925}
   m_SourcePrefab: {fileID: 100100000, guid: 7c44ee4856819487fa1a03bed4ee8aeb, type: 3}
 --- !u!1 &4680309716843857385 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 7c44ee4856819487fa1a03bed4ee8aeb, type: 3}
   m_PrefabInstance: {fileID: 5490632530879363256}
   m_PrefabAsset: {fileID: 0}
---- !u!136 &8005586917572366079
+--- !u!114 &1328173985820290938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4680309716843857385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84dd1ea8423f049549c8ebdee429cb06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieHealthManager
+  health: 20
+  deathParticle: {fileID: 5282613063179297785, guid: 16f4766599af7490d86d026d94830678, type: 3}
+--- !u!136 &-4529983183869365925
 CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -99,17 +117,3 @@ CapsuleCollider:
   m_Height: 2.2
   m_Direction: 1
   m_Center: {x: 0, y: 1.1, z: 0}
---- !u!114 &1328173985820290938
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4680309716843857385}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 84dd1ea8423f049549c8ebdee429cb06, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ZombieHealthManager
-  health: 20
-  deathParticle: {fileID: 5282613063179297785, guid: 16f4766599af7490d86d026d94830678, type: 3}
