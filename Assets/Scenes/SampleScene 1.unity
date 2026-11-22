@@ -907,7 +907,7 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: aff9b947358124b0facb7e9d0352306d, type: 2}
     - target: {fileID: 5866666021909216657, guid: 7c44ee4856819487fa1a03bed4ee8aeb, type: 3}
       propertyPath: m_ApplyRootMotion
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
