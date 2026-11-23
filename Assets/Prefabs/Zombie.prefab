@@ -58,7 +58,7 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: aff9b947358124b0facb7e9d0352306d, type: 2}
     - target: {fileID: 5866666021909216657, guid: 7c44ee4856819487fa1a03bed4ee8aeb, type: 3}
       propertyPath: m_ApplyRootMotion
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8417361359673230750, guid: 7c44ee4856819487fa1a03bed4ee8aeb, type: 3}
       propertyPath: 'm_Materials.Array.data[4]'
@@ -73,7 +73,13 @@ PrefabInstance:
       addedObject: {fileID: 1328173985820290938}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7c44ee4856819487fa1a03bed4ee8aeb, type: 3}
       insertIndex: -1
-      addedObject: {fileID: -4529983183869365925}
+      addedObject: {fileID: 6770703092294309736}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7c44ee4856819487fa1a03bed4ee8aeb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4182483754259163005}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7c44ee4856819487fa1a03bed4ee8aeb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9005131061054363790}
   m_SourcePrefab: {fileID: 100100000, guid: 7c44ee4856819487fa1a03bed4ee8aeb, type: 3}
 --- !u!1 &4680309716843857385 stripped
 GameObject:
@@ -95,7 +101,46 @@ MonoBehaviour:
   health: 20
   deathParticle: {fileID: 5282613063179297785, guid: 16f4766599af7490d86d026d94830678, type: 3}
   ragdoll: {fileID: 370273919684700845, guid: 6b0ed0d3724cd4e1bab22aaac85f1c8d, type: 3}
---- !u!136 &-4529983183869365925
+--- !u!143 &6770703092294309736
+CharacterController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4680309716843857385}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Height: 0.5
+  m_Radius: 0.5
+  m_SlopeLimit: 45
+  m_StepOffset: 0.1
+  m_SkinWidth: 0.08
+  m_MinMoveDistance: 0.001
+  m_Center: {x: 0, y: 0.5, z: 0}
+--- !u!114 &4182483754259163005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4680309716843857385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d158bb4fba3a24180b5ffa1b706c1775, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieMovementManager
+  player: {fileID: 0}
+  speed: 1
+--- !u!136 &9005131061054363790
 CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
