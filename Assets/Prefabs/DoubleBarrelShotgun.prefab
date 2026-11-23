@@ -127,6 +127,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectToLaunch
   throwForce: 2000
+  damage: 10
   waitToInstantiate: 0.4
 --- !u!136 &2252941765442173190
 CapsuleCollider:
