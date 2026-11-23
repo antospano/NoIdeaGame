@@ -4,12 +4,14 @@ public class ZombieHealthManager : MonoBehaviour
 {
     [SerializeField] private float health = 20.0f;
     [SerializeField] private GameObject deathParticle;
+    [SerializeField] private GameObject ragdoll;
 
     // Update is called once per frame
     void Update()
     {
         if (health <= 0)
         {
+            Instantiate<GameObject>(ragdoll, transform.position, transform.rotation);
             Destroy(gameObject);
         }
     }

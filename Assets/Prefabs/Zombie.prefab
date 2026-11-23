@@ -94,6 +94,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ZombieHealthManager
   health: 20
   deathParticle: {fileID: 5282613063179297785, guid: 16f4766599af7490d86d026d94830678, type: 3}
+  ragdoll: {fileID: 370273919684700845, guid: 6b0ed0d3724cd4e1bab22aaac85f1c8d, type: 3}
 --- !u!136 &-4529983183869365925
 CapsuleCollider:
   m_ObjectHideFlags: 0
