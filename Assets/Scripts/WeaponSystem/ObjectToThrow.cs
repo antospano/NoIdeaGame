@@ -5,25 +5,28 @@ using UnityEngine;
 /// </summary>
 public class ObjectToThrow : MonoBehaviour
 {
-    [SerializeField] private float throwForce = 1.0f;
-    [SerializeField] private float damage = 5f;
-    [SerializeField] private float waitToInstantiate = .4f;
+    [SerializeField] private Throwable throwable;
     public bool hasBeenThrown { get; private set; } = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     public float GetThrowForce()
     {
-        return throwForce;
+        return throwable.throwForce;
     }
 
     public float GetWaitToInstantiate()
     {
-        return waitToInstantiate;
+        return throwable.waitToInstantiate;
     }
 
     public float GetObjectDamage()
     {
-        return damage;
+        return throwable.name == "Baguette" ? GetComponent<StaleBaguetteManager>().GetCurrentDamage() : throwable.damage;
+    }
+
+    public string getThrowableName()
+    {
+        return throwable.name;
     }
 
     public void HasBeenThrown()

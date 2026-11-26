@@ -22,6 +22,7 @@ public class ThrowObjectManager : MonoBehaviour
         if (inputManager.isAttacking && canInstantiate)
         {
             objectToThrow = switchManager.objectToThrow;
+
             StartCoroutine(ThrowObject(objectToThrow, objectToThrow.transform.position, objectToThrow.transform.rotation));
         }
     }
@@ -33,6 +34,13 @@ public class ThrowObjectManager : MonoBehaviour
         GameObject newObj = Instantiate<GameObject>(obj, pos, rot);
         newObj.tag = "Object";
         ObjectToThrow objComponent = newObj.GetComponent<ObjectToThrow>();
+
+        if (objComponent.getThrowableName() == "Baguette")
+        {
+            StaleBaguetteManager staleBaguetteManager = newObj.GetComponent<StaleBaguetteManager>();
+            staleBaguetteManager.CopyStateFrom(obj.GetComponent<StaleBaguetteManager>());
+        }
+
         Rigidbody newRb = newObj.GetComponent<Rigidbody>();
         newRb.AddForce(Camera.main.transform.forward * objComponent.GetThrowForce() * Time.fixedDeltaTime, ForceMode.Impulse);
         newRb.useGravity = true;

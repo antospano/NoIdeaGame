@@ -68,6 +68,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 7c2530e7972144008a811fb1de3363d1, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -113,7 +117,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
 --- !u!114 &7182874468103601499
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -126,9 +130,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af4eb3f1d88c64957a449965166b37e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectToLaunch
-  throwForce: 2000
-  damage: 10
-  waitToInstantiate: 0.4
+  throwable: {fileID: 11400000, guid: edfe0cbdb220c408b977d6d6314736da, type: 2}
 --- !u!136 &2252941765442173190
 CapsuleCollider:
   m_ObjectHideFlags: 0
