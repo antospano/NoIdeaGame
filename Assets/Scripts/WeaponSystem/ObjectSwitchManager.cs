@@ -1,10 +1,12 @@
+using System.Collections.Generic;
 using System.Data;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class ObjectSwitchManager : MonoBehaviour
 {
-    [SerializeField] Transform[] objectList;
+    [SerializeField] Transform objectListContainer;
+    private List<Transform> objectList;
     public GameObject objectToThrow { get; private set; }
     private int index = 0;
     private int scrollSign = 0;
@@ -12,8 +14,15 @@ public class ObjectSwitchManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        if (Mouse.current == null || objectList.Length == 0) return;
+        if (Mouse.current == null || objectListContainer.childCount == 0) return;
+        objectList = new List<Transform>();
+
+        foreach (Transform obj in objectListContainer)
+        {
+            objectList.Add(obj);
+        }
         objectToThrow = objectList[0].gameObject;
+        objectToThrow.SetActive(true);
     }
 
     // Update is called once per frame
@@ -23,7 +32,7 @@ public class ObjectSwitchManager : MonoBehaviour
         scrollSign = rawScroll == 0 ? 0 : (int)Mathf.Sign(rawScroll);
         
         index += scrollSign;
-        index = Mathf.Abs(index % 2);
+        index = Mathf.Abs(index % objectList.Count);
 
         if (rawScroll != 0)
         {
