@@ -1,5 +1,8 @@
+using System;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.LightTransport;
+using Random = UnityEngine.Random;
 
 public class ZombieMovementManager : MonoBehaviour
 {
@@ -10,6 +13,7 @@ public class ZombieMovementManager : MonoBehaviour
     private Animator a;
     private Vector3 playerPos;
     private Vector3 targetPos;
+    private float t = 0f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -23,8 +27,7 @@ public class ZombieMovementManager : MonoBehaviour
         playerPos = player.position;
         targetPos = new Vector3(playerPos.x - transform.position.x, -G, playerPos.z - transform.position.z);
         cc.Move(targetPos * speed * Time.deltaTime);
-        transform.rotation = Quaternion.LookRotation(new Vector3(targetPos.x - 2f, 0, targetPos.z - 2f));
-
+        transform.rotation = Quaternion.LookRotation(new Vector3(targetPos.x, 0, targetPos.z));
         a.SetBool("isRunning", targetPos.magnitude >= .15f + G);
     }
 }

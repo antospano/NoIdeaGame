@@ -30,13 +30,7 @@ public class StaleBaguetteManager : MonoBehaviour
         material.color = Color.Lerp(initialColor, staleColor, timer);
         timer += Mathf.Clamp01(Time.deltaTime / timeToStale);
         
-
-        if (timer > .5f)
-        {
-            Debug.Log("Timer" + timer);
-            
-            main.startColor = new Color(staleColor.r, staleColor.g, staleColor.b, timer / 2);
-        }
+        if (timer > .5f) main.startColor = new Color(staleColor.r, staleColor.g, staleColor.b, timer / 2);
     }
 
     public float GetCurrentDamage()
