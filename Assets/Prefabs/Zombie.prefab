@@ -138,7 +138,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d158bb4fba3a24180b5ffa1b706c1775, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieMovementManager
-  player: {fileID: 0}
+  player: {fileID: 1868033313591349104, guid: abfe886fd51074648b1fc4f4d1688e6f, type: 3}
   speed: 1
 --- !u!136 &9005131061054363790
 CapsuleCollider:

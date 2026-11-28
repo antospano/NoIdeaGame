@@ -277,7 +277,7 @@ MonoBehaviour:
   throwable: {fileID: 11400000, guid: 2a1d09288c46f4172b9a7be460e7d01f, type: 2}
   staleColor: {r: 0.5960785, g: 0.9843138, b: 0.5960785, a: 1}
   particleSystem: {fileID: 6946835875824396851, guid: 60364a14823d040bf8ec04006745bf37, type: 3}
-  timeToStale: 10
+  timeToStale: 60
   minDamage: 1
 --- !u!4 &5547630234540415118 stripped
 Transform:
