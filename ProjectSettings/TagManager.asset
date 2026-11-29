@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - Object
+  - DroppedItem
   layers:
   - Default
   - TransparentFX
