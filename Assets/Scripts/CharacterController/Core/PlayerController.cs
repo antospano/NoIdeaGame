@@ -22,7 +22,7 @@ public class PlayerController : MonoBehaviour
         {
             case PlayerState.isOnGround:
             speed = playerConfig.walkSpeed;
-            verticalSpeed = 0;
+            verticalSpeed = -playerConfig.gravity;
             playerInput.SetLerpSpeed(playerConfig.lerpSpeed.max);
 
             bool isMoving = playerInput._moveInput != Vector2.zero;
@@ -53,5 +53,11 @@ public class PlayerController : MonoBehaviour
         yMovement));
 
         cc.Move(movement * Time.fixedDeltaTime);
+    }
+
+    void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(stateManager.groundCheck.groundCheck.position, stateManager.groundCheck.radius);
     }
 }

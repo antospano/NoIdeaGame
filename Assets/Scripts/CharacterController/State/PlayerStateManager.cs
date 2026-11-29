@@ -3,7 +3,7 @@ using UnityEngine;
 public class PlayerStateManager : MonoBehaviour
 {
     [SerializeField] private PlayerInputManager playerInput;
-    [SerializeField] private PlayerGroundCheck groundCheck;
+    [field: SerializeField] public PlayerGroundCheck groundCheck { get; private set; }
     public PlayerState playerState { get; private set; }
 
     // Update is called once per frame

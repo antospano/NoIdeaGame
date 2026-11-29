@@ -5,5 +5,5 @@ public class Item : ScriptableObject
 {
     public string id;
     public GameObject prefab;
-    public int quantity;
+    public Sprite image;
 }

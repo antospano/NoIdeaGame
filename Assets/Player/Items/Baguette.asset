@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: Baguette
   m_EditorClassIdentifier: Assembly-CSharp::Item
   id: baguette
-  prefab: {fileID: 0}
-  quantity: 0
+  prefab: {fileID: 5167586877583114804, guid: 0a2ab861de0cc4007a6b42f911de12a6, type: 3}
+  image: {fileID: 2544605173682266856, guid: 723bb80bdd7cc4853a6fb9879539b43d, type: 3}
+  quantity: 1

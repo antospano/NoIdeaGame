@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class PlayerGroundCheck : MonoBehaviour
 {
-    [SerializeField] private Transform groundCheck;
-    [SerializeField] private float radius = .2f;
+    [field: SerializeField] public Transform groundCheck { get; private set; }
+    [field: SerializeField] public float radius {get; private set; } = .2f;
     [field: SerializeField] public LayerMask groundLayer;
     public bool isGrounded { get; private set; } = false;
 
