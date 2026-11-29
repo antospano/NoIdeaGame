@@ -61,6 +61,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6946835875824396851, guid: 60364a14823d040bf8ec04006745bf37, type: 3}
+      propertyPath: looping
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6946835875824396851, guid: 60364a14823d040bf8ec04006745bf37, type: 3}
       propertyPath: ShapeModule.type
       value: 2
       objectReference: {fileID: 0}
@@ -84,9 +88,25 @@ PrefabInstance:
       propertyPath: InitialModule.startColor.maxColor.a
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6946835875824396851, guid: 60364a14823d040bf8ec04006745bf37, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6946835875824396851, guid: 60364a14823d040bf8ec04006745bf37, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6946835875824396851, guid: 60364a14823d040bf8ec04006745bf37, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7167045888570605698, guid: 60364a14823d040bf8ec04006745bf37, type: 3}
       propertyPath: m_Name
       value: StaleParticles
+      objectReference: {fileID: 0}
+    - target: {fileID: 7167045888570605698, guid: 60364a14823d040bf8ec04006745bf37, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -132,19 +152,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0cc87407cc1274790985200bc5ab7280, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.27160296
+      value: -0.113150686
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0cc87407cc1274790985200bc5ab7280, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.055223737
+      value: -0.6448347
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0cc87407cc1274790985200bc5ab7280, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.9486624
+      value: -0.6979949
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0cc87407cc1274790985200bc5ab7280, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.15238741
+      value: -0.29015204
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0cc87407cc1274790985200bc5ab7280, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -156,7 +176,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0cc87407cc1274790985200bc5ab7280, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 191.197
+      value: 270
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 0cc87407cc1274790985200bc5ab7280, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'

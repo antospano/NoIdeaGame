@@ -17,6 +17,7 @@ public class StaleBaguetteManager : MonoBehaviour
     {
         material = GetComponent<MeshRenderer>().material;
         initialColor = material.color;
+        particleSystem.gameObject.SetActive(true);
         particleSystem.Play();
         main = particleSystem.main;
         main.startColor = new Color(0, 0, 0, 0);

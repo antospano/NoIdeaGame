@@ -12,7 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d6ba38b9121c4a1a856db43214bce9e, type: 3}
   m_Name: Baguette
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  id: Baguette
-  description: A baguette.
-  icon: {fileID: 2544605173682266856, guid: 723bb80bdd7cc4853a6fb9879539b43d, type: 3}
-  prefab: {fileID: 5167586877583114804, guid: 0a2ab861de0cc4007a6b42f911de12a6, type: 3}
+  id: baguette
+  prefab: {fileID: 0}
+  quantity: 0
