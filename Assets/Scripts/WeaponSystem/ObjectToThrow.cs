@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 /// <summary>
@@ -6,6 +7,11 @@ using UnityEngine;
 public class ObjectToThrow : MonoBehaviour
 {
     [SerializeField] private Throwable throwable;
+    [SerializeField] private PlayerInputManager inputManager;
+    [SerializeField] private ThrowSliderManager sliderManager;
+    [SerializeField] private float waitToDestroy = 5f;
+    [SerializeField] private GameObject objectToThrow;
+    private bool canInstantiate = true;
     public bool hasBeenThrown { get; private set; } = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
@@ -32,5 +38,38 @@ public class ObjectToThrow : MonoBehaviour
     public void HasBeenThrown()
     {
         hasBeenThrown = true;
+    }
+
+    void Update()
+    {
+        if (inputManager.isAttacking && canInstantiate)
+        {
+            StartCoroutine(ThrowObject(objectToThrow, transform.position, transform.rotation));
+        }
+    }
+
+    private IEnumerator ThrowObject(GameObject obj, Vector3 pos, Quaternion rot)
+    {
+        canInstantiate = false;
+
+        GameObject newObj = Instantiate<GameObject>(obj, pos, rot);
+        newObj.tag = "Object";
+
+        if (throwable.name == "Baguette")
+        {
+            StaleBaguetteManager staleBaguetteManager = newObj.GetComponent<StaleBaguetteManager>();
+            staleBaguetteManager.CopyStateFrom(obj.GetComponent<StaleBaguetteManager>());
+        }
+
+        Rigidbody newRb = newObj.GetComponent<Rigidbody>();
+        newRb.AddForce(Camera.main.transform.forward * throwable.throwForce * Time.fixedDeltaTime, ForceMode.Impulse);
+        newRb.useGravity = true;
+        newObj.GetComponent<Collider>().isTrigger = false;
+        Destroy(newObj, waitToDestroy);
+
+        StartCoroutine(sliderManager.FillSlider(throwable.waitToInstantiate));
+
+        yield return new WaitForSeconds(throwable.waitToInstantiate);
+        canInstantiate = true;
     }
 }

@@ -10,6 +10,7 @@ public class Inventory : MonoBehaviour
     [SerializeField] private string itemTag;
     private Dictionary<string, ItemManager> inventorySlots;
     private int lastUISlotIndex = 0;
+    public string currentId { get; private set; }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -41,6 +42,7 @@ public class Inventory : MonoBehaviour
                 currentSlotQuantity.text = itemManager.quantity.ToString();
 
                 lastUISlotIndex++;
+                currentId = item.id;
                 Destroy(other.gameObject);
             }
             else
@@ -58,5 +60,15 @@ public class Inventory : MonoBehaviour
                 }
             }
         }
+    }
+
+    public List<InventorySlot> GetInventoryUISlots()
+    {
+        return inventoryUISlots;
+    }
+
+    public void SetCurrentId(string id)
+    {
+        currentId = id;
     }
 }
