@@ -58,6 +58,5 @@ public class ItemSelectManager : MonoBehaviour
         itemsAvailable.doubleBarrelShotgun.SetActive(selectedItemId == itemIds.doubleBarrelShotgunId);
 
         hasWeaponInHand = inventoryUISlots[currentSlot].itemId != "";
-        Debug.Log("hasweaponinhand: " + hasWeaponInHand);
     }
 }
