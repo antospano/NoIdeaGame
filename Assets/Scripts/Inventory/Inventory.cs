@@ -8,15 +8,19 @@ public class Inventory : MonoBehaviour
 {
     [SerializeField] private List<InventorySlot> inventoryUISlots;
     [SerializeField] private string itemTag;
-    private Dictionary<string, ItemManager> inventorySlots;
-    private int lastUISlotIndex = 0;
+    private Dictionary<string, int> inventorySlots = new();
+    //private int lastUISlotIndex = 0;
     public string currentId { get; private set; }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        inventorySlots = new(); 
+        foreach (InventorySlot slot in inventoryUISlots)
+        {
+            ClearSlotUI(slot);
+        }
     }
 
+/*
     // Update is called once per frame
     void Update()
     {
@@ -43,44 +47,41 @@ public class Inventory : MonoBehaviour
                 slot.SetItemId("");
             }
         }
-    }
+    } */
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.tag == itemTag)
+        if (!other.CompareTag(itemTag)) return;
+
+        ItemManager itemManager = other.GetComponent<ItemManager>();
+        Item item = itemManager.item;
+
+        if (!inventorySlots.ContainsKey(item.id))
         {
-            ItemManager itemManager = other.GetComponent<ItemManager>();
-            Item item = itemManager.item;
+            InventorySlot emptySlot = inventoryUISlots.Find(s => string.IsNullOrEmpty(s.itemId));
+            if (emptySlot == null) return;
 
-            if (!inventorySlots.ContainsKey(item.id))
+            inventorySlots.Add(item.id, itemManager.quantity);
+
+            emptySlot.SetItemId(item.id);
+            emptySlot.image.color = Color.white;
+            emptySlot.image.sprite = item.image;
+            emptySlot.quantity.text = itemManager.quantity.ToString();
+
+            Destroy(other.gameObject);
+        }
+        else
+        {
+            inventorySlots[item.id] += itemManager.quantity;
+
+            InventorySlot existingSlot = inventoryUISlots.Find(s => s.itemId == item.id);
+
+            if (existingSlot != null)
             {
-                Image currentSlotImage = inventoryUISlots[lastUISlotIndex].image;
-                TextMeshProUGUI currentSlotQuantity = inventoryUISlots[lastUISlotIndex].quantity;
-                inventoryUISlots[lastUISlotIndex].SetItemId(item.id);
-
-                inventorySlots.Add(item.id, itemManager);
-                currentSlotImage.color = Color.white;
-                currentSlotImage.sprite = item.image;
-                currentSlotQuantity.text = itemManager.quantity.ToString();
-
-                lastUISlotIndex++;
-                currentId = item.id;
-                Destroy(other.gameObject);
+                existingSlot.quantity.text = inventorySlots[item.id].ToString();
             }
-            else
-            {
-                foreach(InventorySlot slot in inventoryUISlots)
-                {
-                    if (slot.itemId == item.id)
-                    {
-                        ItemManager currentItem = inventorySlots.GetValueOrDefault(item.id);
-                        currentItem.SetQuantity(currentItem.quantity + itemManager.quantity);
-                        slot.quantity.text = currentItem.quantity.ToString();
-                        Destroy(other.gameObject);
-                        return;
-                    }
-                }
-            }
+
+            Destroy(other.gameObject);
         }
     }
 
@@ -89,7 +90,7 @@ public class Inventory : MonoBehaviour
         return inventoryUISlots;
     }
 
-    public Dictionary<string, ItemManager> GetInventorySlots()
+    public Dictionary<string, int> GetInventorySlots()
     {
         return inventorySlots;
     }
@@ -99,9 +100,34 @@ public class Inventory : MonoBehaviour
         currentId = id;
     }
 
+    public bool HasItem(string id)
+    {
+        return !string.IsNullOrEmpty(id) && inventorySlots.ContainsKey(id) && inventorySlots[id] > 0;
+    }
+
     public void DecreaseItemQuantity(string id, int quantity)
     {
-        int currentQuantity = inventorySlots.GetValueOrDefault(id).quantity;
-        inventorySlots.GetValueOrDefault(id).SetQuantity(currentQuantity - quantity);
+        if (!inventorySlots.ContainsKey(id)) return;
+
+        inventorySlots[id] -= quantity;
+        InventorySlot slot = inventoryUISlots.Find(s => s.itemId == id);
+
+        if (inventorySlots[id] <= 0)
+        {
+            inventorySlots.Remove(id);
+            if (slot != null) ClearSlotUI(slot);
+        }
+        else if (slot != null)
+        {
+            slot.quantity.text = inventorySlots[id].ToString();
+        }
+    }
+
+    public void ClearSlotUI(InventorySlot slot)
+    {
+        slot.SetItemId("");
+        slot.quantity.text = "";
+        slot.image.sprite = null;
+        slot.image.color = new Color(0, 0, 0, 0);
     }
 }

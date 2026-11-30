@@ -2909,6 +2909,7 @@ MonoBehaviour:
   inventory: {fileID: 1956559730}
   slotColor: {r: 1, g: 1, b: 1, a: 0.39215687}
   selectedSlotColor: {r: 0.5566038, g: 0.5566038, b: 0.5566038, a: 0.78431374}
+  sliderManager: {fileID: 788919348}
 --- !u!1 &1961809112
 GameObject:
   m_ObjectHideFlags: 0

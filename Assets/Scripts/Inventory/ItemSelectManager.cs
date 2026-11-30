@@ -25,59 +25,38 @@ public class ItemSelectManager : MonoBehaviour
     [SerializeField] private Inventory inventory;
     [SerializeField] private Color slotColor;
     [SerializeField] private Color selectedSlotColor;
+    [SerializeField] private ThrowSliderManager sliderManager;
     private List<InventorySlot> inventoryUISlots;
-    private Dictionary<string, ItemManager> inventorySlots;
-    private int index = 0;
-    private int scrollSign = 0;
     private int currentSlot = 0;
+    private int nextSlot = 0;
     private bool firstItem = true;
 
     void Start()
     {
         inventoryUISlots = inventory.GetInventoryUISlots();
-        inventoryUISlots[index].gameObject.GetComponent<Image>().color = selectedSlotColor;
+        inventoryUISlots[currentSlot].gameObject.GetComponent<Image>().color = selectedSlotColor;
     }
 
     void Update()
     {
         float rawScroll = Mouse.current.scroll.ReadValue().y;
-        scrollSign = rawScroll == 0 ? 0 : (int)Mathf.Sign(rawScroll);
-        
-        //index += scrollSign;
-        int count = inventoryUISlots.Count;
-        index = (index + scrollSign + count) % count;
-
-        if (firstItem && inventory.currentId != null)
-        {
-            firstItem = false;
-            string currentId = inventory.currentId;
-
-            itemsAvailable.baguette.SetActive(currentId == itemIds.baguetteId);
-            itemsAvailable.doubleBarrelShotgun.SetActive(currentId == itemIds.doubleBarrelShotgunId);
-        }
 
         if (rawScroll != 0)
         {
-            if (currentSlot != index)
-            {
-                inventoryUISlots[currentSlot].gameObject.GetComponent<Image>().color = slotColor; 
-                currentSlot = index;
-                inventoryUISlots[currentSlot].gameObject.GetComponent<Image>().color = selectedSlotColor;
+            int scrollSign = (int)Mathf.Sign(rawScroll);
+            int count = inventoryUISlots.Count;
+            int nextSlot = (currentSlot + scrollSign + count) % count;
 
-                string currentId = inventoryUISlots[currentSlot].itemId;
-                inventory.SetCurrentId(currentId);
+            inventoryUISlots[currentSlot].gameObject.GetComponent<Image>().color = slotColor; 
+            currentSlot = nextSlot;
+            inventoryUISlots[currentSlot].gameObject.GetComponent<Image>().color = selectedSlotColor;
 
-                itemsAvailable.baguette.SetActive(currentId == itemIds.baguetteId);
-                itemsAvailable.doubleBarrelShotgun.SetActive(currentId == itemIds.doubleBarrelShotgunId);
-            }
         }
 
-        inventorySlots = inventory.GetInventorySlots();
+        string selectedItemId = inventoryUISlots[currentSlot].itemId;
 
-        if (inventory.currentId != null && !inventorySlots.ContainsKey(inventory.currentId))
-        {
-            itemsAvailable.baguette.SetActive(false);
-            itemsAvailable.doubleBarrelShotgun.SetActive(false);
-        }
+        if (selectedItemId != itemIds.baguetteId) sliderManager.SetSliderValue(0);
+        itemsAvailable.baguette.SetActive(selectedItemId == itemIds.baguetteId);
+        itemsAvailable.doubleBarrelShotgun.SetActive(selectedItemId == itemIds.doubleBarrelShotgunId);
     }
 }
