@@ -49,9 +49,9 @@ public class ObjectToThrow : MonoBehaviour
 
     void Update()
     {
-        if (inputManager.isAttacking && canInstantiate)
+        if (inputManager.isAttacking && canInstantiate && inventory.HasItem(thrownItem.id))
         {
-            StartCoroutine(ThrowObject(objectToThrow, transform.position, transform.rotation));
+            StartCoroutine(ThrowObject(objectToThrow, objectToThrow.transform.position, objectToThrow.transform.rotation));
             inventory.DecreaseItemQuantity(thrownItem.id, 1);
         }
     }

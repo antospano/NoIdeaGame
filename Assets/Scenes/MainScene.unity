@@ -1410,6 +1410,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7c44ee4856819487fa1a03bed4ee8aeb, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1956559731}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7c44ee4856819487fa1a03bed4ee8aeb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1956559732}
   m_SourcePrefab: {fileID: 100100000, guid: 7c44ee4856819487fa1a03bed4ee8aeb, type: 3}
 --- !u!1 &679721875
 GameObject:
@@ -2910,6 +2913,25 @@ MonoBehaviour:
   slotColor: {r: 1, g: 1, b: 1, a: 0.39215687}
   selectedSlotColor: {r: 0.5566038, g: 0.5566038, b: 0.5566038, a: 0.78431374}
   sliderManager: {fileID: 788919348}
+--- !u!114 &1956559732
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1956559720}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af4eb3f1d88c64957a449965166b37e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectToThrow
+  throwable: {fileID: 11400000, guid: 2a1d09288c46f4172b9a7be460e7d01f, type: 2}
+  inputManager: {fileID: 1956559728}
+  sliderManager: {fileID: 788919348}
+  waitToDestroy: 5
+  objectToThrow: {fileID: 968291236}
+  inventory: {fileID: 1956559730}
+  thrownItem: {fileID: 11400000, guid: 33f36d41718544f27969dedd1da7bac6, type: 2}
 --- !u!1 &1961809112
 GameObject:
   m_ObjectHideFlags: 0
@@ -3183,7 +3205,7 @@ PrefabInstance:
       addedObject: {fileID: 1351704527253749514}
     - targetCorrespondingSourceObject: {fileID: 5167586877583114804, guid: 0a2ab861de0cc4007a6b42f911de12a6, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1351704527253749520}
+      addedObject: {fileID: 1351704527253749525}
   m_SourcePrefab: {fileID: 100100000, guid: 0a2ab861de0cc4007a6b42f911de12a6, type: 3}
 --- !u!4 &1351704527253749510 stripped
 Transform:
@@ -3222,7 +3244,7 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 1
---- !u!114 &1351704527253749520
+--- !u!114 &1351704527253749525
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3231,16 +3253,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 968291236}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: af4eb3f1d88c64957a449965166b37e3, type: 3}
+  m_Script: {fileID: 11500000, guid: f326a414f05624377ab5bbc7d95098b0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObjectToThrow
-  throwable: {fileID: 11400000, guid: 2a1d09288c46f4172b9a7be460e7d01f, type: 2}
-  inputManager: {fileID: 1956559728}
-  sliderManager: {fileID: 788919348}
-  waitToDestroy: 5
-  objectToThrow: {fileID: 5167586877583114804, guid: 0a2ab861de0cc4007a6b42f911de12a6, type: 3}
-  inventory: {fileID: 1956559730}
-  thrownItem: {fileID: 11400000, guid: 33f36d41718544f27969dedd1da7bac6, type: 2}
+  m_EditorClassIdentifier: Assembly-CSharp::ThrowableDamage
+  <damage>k__BackingField: 4
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
