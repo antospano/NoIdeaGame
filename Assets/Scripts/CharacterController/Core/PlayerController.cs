@@ -6,6 +6,7 @@ public class PlayerController : MonoBehaviour
     [field: SerializeField] public PlayerConfig playerConfig { get; private set; }
     [SerializeField] private PlayerInputManager playerInput;
     [SerializeField] private PlayerStateManager stateManager;
+    [SerializeField] private ItemSelectManager itemSelectManager;
     [SerializeField] private Animator animator;
     [SerializeField, Range(1f, 100f)] private float lookInputAirMovementDivider = 50f;
     private Vector3 movement;
@@ -40,6 +41,8 @@ public class PlayerController : MonoBehaviour
             animator.SetTrigger("Jump");
             break;
         }
+
+        animator.SetBool("hasWeapon", itemSelectManager.hasWeaponInHand);
     }
 
     // Update is called once per frame

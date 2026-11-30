@@ -26,10 +26,9 @@ public class ItemSelectManager : MonoBehaviour
     [SerializeField] private Color slotColor;
     [SerializeField] private Color selectedSlotColor;
     [SerializeField] private ThrowSliderManager sliderManager;
+    public bool hasWeaponInHand { get; private set; } = false;
     private List<InventorySlot> inventoryUISlots;
     private int currentSlot = 0;
-    private int nextSlot = 0;
-    private bool firstItem = true;
 
     void Start()
     {
@@ -50,7 +49,6 @@ public class ItemSelectManager : MonoBehaviour
             inventoryUISlots[currentSlot].gameObject.GetComponent<Image>().color = slotColor; 
             currentSlot = nextSlot;
             inventoryUISlots[currentSlot].gameObject.GetComponent<Image>().color = selectedSlotColor;
-
         }
 
         string selectedItemId = inventoryUISlots[currentSlot].itemId;
@@ -58,5 +56,8 @@ public class ItemSelectManager : MonoBehaviour
         if (selectedItemId != itemIds.baguetteId) sliderManager.SetSliderValue(0);
         itemsAvailable.baguette.SetActive(selectedItemId == itemIds.baguetteId);
         itemsAvailable.doubleBarrelShotgun.SetActive(selectedItemId == itemIds.doubleBarrelShotgunId);
+
+        hasWeaponInHand = inventoryUISlots[currentSlot].itemId != "";
+        Debug.Log("hasweaponinhand: " + hasWeaponInHand);
     }
 }
