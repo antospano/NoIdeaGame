@@ -11,9 +11,16 @@ public class ObjectToThrow : MonoBehaviour
     [SerializeField] private ThrowSliderManager sliderManager;
     [SerializeField] private float waitToDestroy = 5f;
     [SerializeField] private GameObject objectToThrow;
+    [SerializeField] private Inventory inventory;
+    [SerializeField] private Item thrownItem;
     private bool canInstantiate = true;
     public bool hasBeenThrown { get; private set; } = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    void OnEnable()
+    {
+        canInstantiate = true;
+    }
 
     public float GetThrowForce()
     {
@@ -45,6 +52,7 @@ public class ObjectToThrow : MonoBehaviour
         if (inputManager.isAttacking && canInstantiate)
         {
             StartCoroutine(ThrowObject(objectToThrow, transform.position, transform.rotation));
+            inventory.DecreaseItemQuantity(thrownItem.id, 1);
         }
     }
 

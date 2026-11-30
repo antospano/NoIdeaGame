@@ -26,6 +26,7 @@ public class ItemSelectManager : MonoBehaviour
     [SerializeField] private Color slotColor;
     [SerializeField] private Color selectedSlotColor;
     private List<InventorySlot> inventoryUISlots;
+    private Dictionary<string, ItemManager> inventorySlots;
     private int index = 0;
     private int scrollSign = 0;
     private int currentSlot = 0;
@@ -64,10 +65,19 @@ public class ItemSelectManager : MonoBehaviour
                 inventoryUISlots[currentSlot].gameObject.GetComponent<Image>().color = selectedSlotColor;
 
                 string currentId = inventoryUISlots[currentSlot].itemId;
+                inventory.SetCurrentId(currentId);
 
                 itemsAvailable.baguette.SetActive(currentId == itemIds.baguetteId);
                 itemsAvailable.doubleBarrelShotgun.SetActive(currentId == itemIds.doubleBarrelShotgunId);
             }
+        }
+
+        inventorySlots = inventory.GetInventorySlots();
+
+        if (inventory.currentId != null && !inventorySlots.ContainsKey(inventory.currentId))
+        {
+            itemsAvailable.baguette.SetActive(false);
+            itemsAvailable.doubleBarrelShotgun.SetActive(false);
         }
     }
 }

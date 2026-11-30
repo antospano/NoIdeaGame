@@ -21,7 +21,7 @@ public class ZombieHealthManager : MonoBehaviour
         ObjectToThrow _other = other.GetComponent<ObjectToThrow>();
         if (_other != null && _other.tag == "Object")
         {
-            health -= other.GetComponent<ObjectToThrow>().GetObjectDamage();
+            //health -= other.GetComponent<ObjectToThrow>().GetObjectDamage();
 
             GameObject particle = Instantiate<GameObject>(deathParticle, transform.position, transform.rotation);
             Destroy(particle, 1f);
