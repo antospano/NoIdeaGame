@@ -42,7 +42,6 @@ public class ZombieSpawnManager : MonoBehaviour
 
             if (Vector3.Distance(zombiePos, player.position) > playerDistanceToSpawn)
             {
-                Debug.Log("zombie pos: " + zombiePos);
                 Instantiate<GameObject>(zombiePrefab, zombiePos, player.transform.rotation).GetComponent<ZombieMovementManager>().SetPlayer(player);
             }
         }
