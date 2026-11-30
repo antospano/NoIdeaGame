@@ -53,7 +53,7 @@ public class ItemSelectManager : MonoBehaviour
 
         string selectedItemId = inventoryUISlots[currentSlot].itemId;
 
-        if (selectedItemId != itemIds.baguetteId) sliderManager.SetSliderValue(0);
+        sliderManager.gameObject.SetActive(selectedItemId == itemIds.baguetteId);
         itemsAvailable.baguette.SetActive(selectedItemId == itemIds.baguetteId);
         itemsAvailable.doubleBarrelShotgun.SetActive(selectedItemId == itemIds.doubleBarrelShotgunId);
 

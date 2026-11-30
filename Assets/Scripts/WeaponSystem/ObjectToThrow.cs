@@ -51,7 +51,7 @@ public class ObjectToThrow : MonoBehaviour
     {
         if (inputManager.isAttacking && canInstantiate && inventory.HasItem(thrownItem.id))
         {
-            StartCoroutine(ThrowObject(objectToThrow, objectToThrow.transform.position, objectToThrow.transform.rotation));
+            StartCoroutine(ThrowObject(objectToThrow, transform.position, transform.rotation));
             inventory.DecreaseItemQuantity(thrownItem.id, 1);
         }
     }
@@ -70,7 +70,7 @@ public class ObjectToThrow : MonoBehaviour
         }
 
         Rigidbody newRb = newObj.GetComponent<Rigidbody>();
-        newRb.AddForce(Camera.main.transform.forward * throwable.throwForce * Time.fixedDeltaTime, ForceMode.Impulse);
+        newRb.AddForce((Camera.main.transform.forward + new Vector3(0, .12f, 0)) * throwable.throwForce * Time.fixedDeltaTime, ForceMode.Impulse);
         newRb.useGravity = true;
         newObj.GetComponent<Collider>().isTrigger = false;
         Destroy(newObj, waitToDestroy);

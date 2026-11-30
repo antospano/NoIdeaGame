@@ -210,6 +210,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0cc87407cc1274790985200bc5ab7280, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6815904607654486913}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0cc87407cc1274790985200bc5ab7280, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -7829537852287674015}
   m_SourcePrefab: {fileID: 100100000, guid: 0cc87407cc1274790985200bc5ab7280, type: 3}
 --- !u!1 &5167586877583114804 stripped
 GameObject:
@@ -283,6 +286,19 @@ MonoBehaviour:
   particleSystem: {fileID: 6946835875824396851, guid: 60364a14823d040bf8ec04006745bf37, type: 3}
   timeToStale: 60
   minDamage: 1
+--- !u!114 &-7829537852287674015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5167586877583114804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f326a414f05624377ab5bbc7d95098b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThrowableDamage
+  <damage>k__BackingField: 4
 --- !u!4 &5547630234540415118 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0cc87407cc1274790985200bc5ab7280, type: 3}
