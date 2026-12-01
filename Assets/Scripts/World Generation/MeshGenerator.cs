@@ -39,6 +39,7 @@ public class MeshGenerator : MonoBehaviour
         //Physics.SyncTransforms();
         foreach(VegetationSpawner spawner in vegetationSpawners)
         {
+            spawner.SetSeed(seed);
             spawner.SpawnAll();
         }
     }

@@ -20,6 +20,7 @@ public class VegetationSpawner : MonoBehaviour
     [SerializeField] private Vector2 randomYRotation = new Vector2(0f, 360f);
     [SerializeField] private Vector3 minScale = Vector3.one * 0.8f;
     [SerializeField] private Vector3 maxScale = Vector3.one * 1.2f;
+    [SerializeField] private int seed = 42;
 
 #if UNITY_EDITOR
     public void SpawnAll()
@@ -27,6 +28,8 @@ public class VegetationSpawner : MonoBehaviour
         ClearAll();
 
         if (prefabToSpawn == null) return;
+
+        Random.InitState(seed);
 
         for (int i = 0; i < spawnAttempts; i++)
         {
@@ -43,15 +46,12 @@ public class VegetationSpawner : MonoBehaviour
             GameObject instance = (GameObject)PrefabUtility.InstantiatePrefab(prefabToSpawn, transform);
             instance.transform.position = hit.point;
 
-            // Rotazione casuale sull'asse Y
             float yAngle = Random.Range(randomYRotation.x, randomYRotation.y);
             Quaternion baseRot = Quaternion.Euler(0f, yAngle, 0f);
 
-            // Allineamento parziale alla normale del terreno
             Quaternion slopeRot = Quaternion.FromToRotation(Vector3.up, hit.normal) * baseRot;
             instance.transform.rotation = Quaternion.Slerp(baseRot, slopeRot, alignToSlope);
 
-            // Scala casuale
             instance.transform.localScale = new Vector3(
                 Random.Range(minScale.x, maxScale.x),
                 Random.Range(minScale.y, maxScale.y),
@@ -66,6 +66,11 @@ public class VegetationSpawner : MonoBehaviour
         {
             DestroyImmediate(transform.GetChild(i).gameObject);
         }
+    }
+
+    public void SetSeed(int seed)
+    {
+        this.seed = seed;
     }
 
     void OnDrawGizmos()
