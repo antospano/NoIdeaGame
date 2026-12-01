@@ -3,7 +3,7 @@ using UnityEngine.UIElements;
 
 public class NoiseGenerator
 {
-    public static float GetNoiseHeight(float scale, Vector2 seedOffset, int octaves, float persistence, float lacunarity, float heightMultiplier, float x, float z)
+    public static float GetNoiseHeight(float scale, Vector2 seedOffset, int octaves, float persistence, float lacunarity, float x, float z)
     {
         float totalHeight = 0f;
         float frequency = 1f / (scale <= 0 ? 0.0001f : scale);
@@ -24,7 +24,7 @@ public class NoiseGenerator
             frequency *= lacunarity;
         }
     
-        return (totalHeight / maxPossibleHeight) * heightMultiplier;
+        return (totalHeight / maxPossibleHeight + 1f) * 0.5f;   
     }
 
     public static Vector2 GetSeedOffset(int seed)

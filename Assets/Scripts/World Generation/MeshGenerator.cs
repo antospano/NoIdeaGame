@@ -1,3 +1,4 @@
+using System.Runtime.Serialization;
 using UnityEngine;
 
 [RequireComponent(typeof(MeshFilter))]
@@ -12,9 +13,18 @@ public class MeshGenerator : MonoBehaviour
     [SerializeField] private int octaves = 4;
     [SerializeField] [Range(0f, 1f)] private float persistence = 0.5f;
     [SerializeField] private float lacunarity = 2f;
+    //[SerializeField] private Gradient gradient;
+    [SerializeField] private float falloffStart = 3f;
+    [SerializeField] private float falloffEnd = 2.2f;
+    [SerializeField] private bool testMode;
+    [SerializeField] private AnimationCurve heightCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
+    [SerializeField] VegetationSpawner[] vegetationSpawners;
     private Mesh mesh;
     private Vector3[] vertices;
     private int[] triangles;
+    private Color[] colors;
+    //private float minTerrainHeight = float.MaxValue;
+    //private float maxTerrainHeight = float.MinValue;
 
     void Start()
     {
@@ -23,11 +33,21 @@ public class MeshGenerator : MonoBehaviour
 
         CreateShape();
         UpdateMesh();
+
+        GetComponent<MeshCollider>().sharedMesh = mesh;
+
+        //Physics.SyncTransforms();
+        foreach(VegetationSpawner spawner in vegetationSpawners)
+        {
+            spawner.SpawnAll();
+        }
     }
 
+ //FOR TESTING PURPOSES ONLY
     void OnValidate()
     {
-        // Clamp values so typing 0 or negative numbers in the Inspector doesn't crash the loop
+        if (!testMode) return;
+
         xSize = Mathf.Max(1, xSize);
         zSize = Mathf.Max(1, zSize);
         octaves = Mathf.Max(1, octaves);
@@ -49,7 +69,19 @@ public class MeshGenerator : MonoBehaviour
         {
             for (int x = 0; x < xSize + 1; x++)
             {
-                float y = NoiseGenerator.GetNoiseHeight(noiseScale, seedOffset, octaves, persistence, lacunarity, heightMultiplier, x, z);
+                float normalizedNoise = NoiseGenerator.GetNoiseHeight(
+                    noiseScale, seedOffset, octaves, persistence, lacunarity, x, z
+                );
+
+                // Apply the curve to flatten lowlands and sharpen peaks
+                float curvedHeight = heightCurve.Evaluate(normalizedNoise);
+                float falloff = FalloffGenerator.GetFalloffValue(x, z, xSize, zSize);
+
+                float y = (curvedHeight - falloff) * heightMultiplier;
+/*
+                if (y > maxTerrainHeight) maxTerrainHeight = y;
+                if (y < minTerrainHeight) minTerrainHeight = y;
+                */
                 vertices[i] = new Vector3(x, y, z);
                 i++;
             }
@@ -73,6 +105,18 @@ public class MeshGenerator : MonoBehaviour
             }
             vert++;
         }
+/*
+        colors = new Color[vertices.Length];
+
+        for(int i = 0, z = 0; z < zSize + 1; z++)
+        {
+            for (int x = 0; x < xSize + 1; x++)
+            {
+                float height = Mathf.InverseLerp(minTerrainHeight, maxTerrainHeight, vertices[i].y);
+                colors[i] = gradient.Evaluate(height);
+                i++;
+            }
+        } */
     }
 
     void UpdateMesh()
@@ -81,6 +125,7 @@ public class MeshGenerator : MonoBehaviour
 
         mesh.vertices = vertices;
         mesh.triangles = triangles;
+        //mesh.colors = colors;
 
         mesh.RecalculateNormals();
     }
