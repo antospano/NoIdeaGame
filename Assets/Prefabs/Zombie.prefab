@@ -232,6 +232,10 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: e2621c9d5413a455bbe7c2a605dacd24, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 93cef813a88694670aad5923bc92edb5, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7363479242261063072, guid: 93cef813a88694670aad5923bc92edb5, type: 3}
       propertyPath: m_Layer
       value: 7
@@ -254,102 +258,25 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 93cef813a88694670aad5923bc92edb5, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 8911023687170611702}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 93cef813a88694670aad5923bc92edb5, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 2266733658771759891}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 93cef813a88694670aad5923bc92edb5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7822609060115626873}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 93cef813a88694670aad5923bc92edb5, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3729440814942688377}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 93cef813a88694670aad5923bc92edb5, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 8466624067031483657}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 93cef813a88694670aad5923bc92edb5, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8911023687170611702}
+      addedObject: {fileID: 5163074605259284856}
   m_SourcePrefab: {fileID: 100100000, guid: 93cef813a88694670aad5923bc92edb5, type: 3}
 --- !u!1 &3368104351752738554 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 93cef813a88694670aad5923bc92edb5, type: 3}
   m_PrefabInstance: {fileID: 2485002664990370731}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2266733658771759891
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3368104351752738554}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d158bb4fba3a24180b5ffa1b706c1775, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ZombieMovementManager
-  player: {fileID: 0}
-  speed: 0.1
---- !u!114 &7822609060115626873
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3368104351752738554}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 84dd1ea8423f049549c8ebdee429cb06, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ZombieHealthManager
-  health: 20
-  deathParticle: {fileID: 5282613063179297785, guid: 16f4766599af7490d86d026d94830678, type: 3}
-  ragdoll: {fileID: 1795311871346164804, guid: 37d4fcad9688749959551f6ce33139b0, type: 3}
---- !u!143 &3729440814942688377
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3368104351752738554}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Height: 1.84
-  m_Radius: 0.3
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 1, z: 0}
---- !u!136 &8466624067031483657
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3368104351752738554}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0, y: 0.93, z: 0}
 --- !u!54 &8911023687170611702
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -375,5 +302,80 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 112
   m_CollisionDetection: 0
+--- !u!114 &2266733658771759891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3368104351752738554}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d158bb4fba3a24180b5ffa1b706c1775, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieMovementManager
+  player: {fileID: 0}
+  speed: 4
+--- !u!114 &7822609060115626873
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3368104351752738554}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84dd1ea8423f049549c8ebdee429cb06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieHealthManager
+  health: 20
+  deathParticle: {fileID: 5282613063179297785, guid: 16f4766599af7490d86d026d94830678, type: 3}
+  ragdoll: {fileID: 1795311871346164804, guid: 37d4fcad9688749959551f6ce33139b0, type: 3}
+--- !u!136 &8466624067031483657
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3368104351752738554}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.93, z: 0}
+--- !u!136 &5163074605259284856
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3368104351752738554}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.3
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.93, z: 0}

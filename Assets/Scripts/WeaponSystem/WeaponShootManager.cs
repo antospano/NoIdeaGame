@@ -15,6 +15,7 @@ public class WeaponShootManager : MonoBehaviour
     [SerializeField] private float fireRate = 1.2f;
     [SerializeField] private int pelletCount = 8;
     [SerializeField] private float maxRange = 40f;
+    [SerializeField] private float pushForcePerPellet = 30f;
     [Header("Transforms")]
     [SerializeField] private Transform cameraTransform;
     [SerializeField] private Transform muzzleTransform;
@@ -57,17 +58,19 @@ public class WeaponShootManager : MonoBehaviour
                 endPoint = hit.point;
 
                 ZombieHealthManager healthManager = hit.collider.GetComponent<ZombieHealthManager>();
-                /*
-                CharacterController cc = hit.collider.GetComponent<CharacterController>();
 
-                if (cc != null)
-                {
-                    cc.Move(transform.forward * 1f);
-                } */
+                //hit.collider.GetComponent<ZombieMovementManager>().ApplyKnockback(direction.normalized * pushForcePerPellet);
 
                 if (healthManager != null)
                 {
-                    healthManager.DecreaseHealth(damagePerPellet);
+                    GameObject ragdoll = healthManager.DecreaseHealth(damagePerPellet);
+                    if (ragdoll != null)
+                    {
+                        foreach(Rigidbody rb in ragdoll.GetComponentsInChildren<Rigidbody>())
+                        {
+                            rb.AddForce(direction.normalized * pushForcePerPellet, ForceMode.Impulse);
+                        }
+                    }
                 }
             }
 
