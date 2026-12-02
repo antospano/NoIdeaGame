@@ -49,11 +49,11 @@ public class ItemSelectManager : MonoBehaviour
             inventoryUISlots[currentSlot].gameObject.GetComponent<Image>().color = slotColor; 
             currentSlot = nextSlot;
             inventoryUISlots[currentSlot].gameObject.GetComponent<Image>().color = selectedSlotColor;
+            sliderManager.SetSliderValue(0);
         }
 
         string selectedItemId = inventoryUISlots[currentSlot].itemId;
 
-        sliderManager.gameObject.SetActive(selectedItemId == itemIds.baguetteId);
         itemsAvailable.baguette.SetActive(selectedItemId == itemIds.baguetteId);
         itemsAvailable.doubleBarrelShotgun.SetActive(selectedItemId == itemIds.doubleBarrelShotgunId);
 

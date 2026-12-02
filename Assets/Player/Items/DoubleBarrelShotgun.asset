@@ -15,4 +15,3 @@ MonoBehaviour:
   id: doublebarrelshotgun
   prefab: {fileID: 4376587491899617315, guid: 8d7776c846c1940c9975e5435caee156, type: 3}
   image: {fileID: -7489840248041632917, guid: 6e532b867d8b34786a1a91cb9cea1488, type: 3}
-  quantity: 1

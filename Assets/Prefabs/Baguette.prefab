@@ -192,7 +192,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 0cc87407cc1274790985200bc5ab7280, type: 3}
       propertyPath: m_TagString
-      value: Untagged
+      value: Item
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -207,9 +207,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0cc87407cc1274790985200bc5ab7280, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3971467151875194197}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0cc87407cc1274790985200bc5ab7280, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 6815904607654486913}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0cc87407cc1274790985200bc5ab7280, type: 3}
       insertIndex: -1
       addedObject: {fileID: -7829537852287674015}
@@ -269,23 +266,6 @@ CapsuleCollider:
   m_Height: 2.1656315
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: -0.00000017136335}
---- !u!114 &6815904607654486913
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5167586877583114804}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 151d4a88f7dc94e17b4c24c51ad631a6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StaleBaguetteManager
-  throwable: {fileID: 11400000, guid: 2a1d09288c46f4172b9a7be460e7d01f, type: 2}
-  staleColor: {r: 0.5960785, g: 0.9843138, b: 0.5960785, a: 1}
-  particleSystem: {fileID: 6946835875824396851, guid: 60364a14823d040bf8ec04006745bf37, type: 3}
-  timeToStale: 60
-  minDamage: 1
 --- !u!114 &-7829537852287674015
 MonoBehaviour:
   m_ObjectHideFlags: 0

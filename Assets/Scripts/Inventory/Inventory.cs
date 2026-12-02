@@ -6,9 +6,8 @@ public class Inventory : MonoBehaviour
     [SerializeField] private List<InventorySlot> inventoryUISlots;
     [SerializeField] private string itemTag;
     private Dictionary<string, int> inventorySlots = new();
-    //private int lastUISlotIndex = 0;
     public string currentId { get; private set; }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void Start()
     {
         foreach (InventorySlot slot in inventoryUISlots)
@@ -17,39 +16,10 @@ public class Inventory : MonoBehaviour
         }
     }
 
-/*
-    // Update is called once per frame
-    void Update()
-    {
-        if (currentId == null) return;
-
-        if (inventorySlots.ContainsKey(currentId) && inventorySlots.GetValueOrDefault(currentId).quantity == 0)
-        {
-            inventorySlots.Remove(currentId);
-        }
-
-        foreach(InventorySlot slot in inventoryUISlots)
-        {
-            if (inventorySlots.ContainsKey(slot.itemId))
-            {
-                ItemManager itemManager = inventorySlots.GetValueOrDefault(slot.itemId);
-                slot.quantity.text = itemManager.quantity.ToString();
-            }
-            
-            if (!inventorySlots.ContainsKey(slot.itemId))
-            {
-                slot.quantity.text = "";
-                slot.image.sprite = null;
-                slot.image.color = new Color(0, 0, 0, 0);
-                slot.SetItemId("");
-            }
-        }
-    } */
-
     void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag(itemTag)) return;
-
+        
         ItemManager itemManager = other.GetComponent<ItemManager>();
         Item item = itemManager.item;
 

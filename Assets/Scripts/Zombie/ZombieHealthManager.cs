@@ -27,4 +27,11 @@ public class ZombieHealthManager : MonoBehaviour
             Destroy(other.gameObject);
         }
     }
+
+    public void DecreaseHealth(int amount)
+    {
+        health -= amount;
+        GameObject particle = Instantiate<GameObject>(deathParticle, transform.position, transform.rotation);
+        Destroy(particle, 1f);
+    }
 }

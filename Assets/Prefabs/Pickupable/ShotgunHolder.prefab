@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6216943502517704702}
   m_Layer: 0
   m_Name: ShotgunHolder
-  m_TagString: Untagged
+  m_TagString: Item
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -173,4 +173,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemManager
   <item>k__BackingField: {fileID: 11400000, guid: b7b0a4c72704d4a6c940527505093f8d, type: 2}
-  <quantity>k__BackingField: 1
+  <quantity>k__BackingField: 15

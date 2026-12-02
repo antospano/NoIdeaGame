@@ -13,13 +13,13 @@ public class ObjectToThrow : MonoBehaviour
     [SerializeField] private GameObject objectToThrow;
     [SerializeField] private Inventory inventory;
     [SerializeField] private Item thrownItem;
-    private bool canInstantiate = true;
+    private bool canThrow = true;
     public bool hasBeenThrown { get; private set; } = false;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private Vector3 cameraYOffset = new Vector3(0, .12f, 0);
 
     void OnEnable()
     {
-        canInstantiate = true;
+        canThrow = true;
     }
 
     public float GetThrowForce()
@@ -49,7 +49,7 @@ public class ObjectToThrow : MonoBehaviour
 
     void Update()
     {
-        if (inputManager.isAttacking && canInstantiate && inventory.HasItem(thrownItem.id))
+        if (inputManager.isAttacking && canThrow && inventory.HasItem(thrownItem.id))
         {
             StartCoroutine(ThrowObject(objectToThrow, transform.position, transform.rotation));
             inventory.DecreaseItemQuantity(thrownItem.id, 1);
@@ -58,19 +58,13 @@ public class ObjectToThrow : MonoBehaviour
 
     private IEnumerator ThrowObject(GameObject obj, Vector3 pos, Quaternion rot)
     {
-        canInstantiate = false;
+        canThrow = false;
 
         GameObject newObj = Instantiate<GameObject>(obj, pos, rot);
         newObj.tag = "Object";
 
-        if (throwable.name == "Baguette")
-        {
-            StaleBaguetteManager staleBaguetteManager = newObj.GetComponent<StaleBaguetteManager>();
-            staleBaguetteManager.CopyStateFrom(obj.GetComponent<StaleBaguetteManager>());
-        }
-
         Rigidbody newRb = newObj.GetComponent<Rigidbody>();
-        newRb.AddForce((Camera.main.transform.forward + new Vector3(0, .12f, 0)) * throwable.throwForce * Time.fixedDeltaTime, ForceMode.Impulse);
+        newRb.AddForce((Camera.main.transform.forward + cameraYOffset).normalized * throwable.throwForce * Time.fixedDeltaTime, ForceMode.Impulse);
         newRb.useGravity = true;
         newObj.GetComponent<Collider>().isTrigger = false;
         Destroy(newObj, waitToDestroy);
@@ -78,6 +72,6 @@ public class ObjectToThrow : MonoBehaviour
         StartCoroutine(sliderManager.FillSlider(throwable.waitToInstantiate));
 
         yield return new WaitForSeconds(throwable.waitToInstantiate);
-        canInstantiate = true;
+        canThrow = true;
     }
 }
