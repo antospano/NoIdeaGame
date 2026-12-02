@@ -149,13 +149,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSpawner
   prefabToSpawn: {fileID: 3368104351752738554, guid: 2f85b3add900d42388107f0af4e24c1f, type: 3}
-  spawnAttempts: 30
+  spawnAttempts: 90
   boundsX: {x: 0, y: 200}
   boundsZ: {x: 0, y: 200}
   minSpawnY: 0
   raycastStartY: 50
   seed: 42
-  secondsToWait: 5
+  secondsToWait: 60
   player: {fileID: 1089920194}
   nextWaveTime: {fileID: 1323100465}
 --- !u!4 &19250482
