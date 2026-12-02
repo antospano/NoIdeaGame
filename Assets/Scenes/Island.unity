@@ -706,7 +706,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MeshGenerator
   xSize: 200
   zSize: 200
-  seed: 42
+  seed: 0
   noiseScale: 23
   heightMultiplier: 10.5
   octaves: 8

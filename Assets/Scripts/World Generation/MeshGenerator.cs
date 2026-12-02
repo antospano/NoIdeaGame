@@ -6,7 +6,7 @@ public class MeshGenerator : MonoBehaviour
     [SerializeField] private int xSize = 100;
     [SerializeField] private int zSize = 100;
     [Header("Noise Settings")]
-    [SerializeField] private int seed = 42;
+    [SerializeField, Range(0, 100)] private int seed = 42;
     [SerializeField] private float noiseScale = 0.05f;
     [SerializeField] private float heightMultiplier = 5f;
     [SerializeField] private int octaves = 4;

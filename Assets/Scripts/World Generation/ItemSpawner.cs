@@ -52,10 +52,4 @@ public class ItemSpawner : MonoBehaviour
     {
         this.seed = seed;
     }
-
-    void OnDrawGizmos()
-    {
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireCube(transform.position + new Vector3(boundsX.magnitude / 2, 0, boundsZ.magnitude / 2), new Vector3(boundsX.magnitude, 1, boundsZ.magnitude));
-    }
 }
