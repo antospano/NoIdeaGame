@@ -1,4 +1,3 @@
-using System.Runtime.Serialization;
 using UnityEngine;
 
 [RequireComponent(typeof(MeshFilter))]
@@ -19,6 +18,7 @@ public class MeshGenerator : MonoBehaviour
     [SerializeField] private bool testMode;
     [SerializeField] private AnimationCurve heightCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
     [SerializeField] VegetationSpawner[] vegetationSpawners;
+    [SerializeField] ItemSpawner[] itemSpawners;
     private Mesh mesh;
     private Vector3[] vertices;
     private int[] triangles;
@@ -37,10 +37,19 @@ public class MeshGenerator : MonoBehaviour
         GetComponent<MeshCollider>().sharedMesh = mesh;
 
         //Physics.SyncTransforms();
+        int i = 0;
         foreach(VegetationSpawner spawner in vegetationSpawners)
         {
-            spawner.SetSeed(seed);
+            spawner.SetSeed(seed + i);
             spawner.SpawnAll();
+            i++;
+        }
+
+        foreach(ItemSpawner spawner in itemSpawners)
+        {
+            spawner.SetSeed(seed + i);
+            spawner.SpawnAll();
+            i++;
         }
     }
 

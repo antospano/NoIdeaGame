@@ -107,7 +107,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieMovementManager
   player: {fileID: 0}
-  speed: 0.4
+  speed: 0.1
 --- !u!114 &7822609060115626873
 MonoBehaviour:
   m_ObjectHideFlags: 0

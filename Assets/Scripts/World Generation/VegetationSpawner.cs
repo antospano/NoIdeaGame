@@ -1,7 +1,4 @@
 using UnityEngine;
-#if UNITY_EDITOR
-using UnityEditor;
-#endif
 
 public class VegetationSpawner : MonoBehaviour
 {
@@ -22,7 +19,6 @@ public class VegetationSpawner : MonoBehaviour
     [SerializeField] private Vector3 maxScale = Vector3.one * 1.2f;
     [SerializeField] private int seed = 42;
 
-#if UNITY_EDITOR
     public void SpawnAll()
     {
         ClearAll();
@@ -43,7 +39,7 @@ public class VegetationSpawner : MonoBehaviour
             if (hit.point.y < minSpawnY)
                 continue;
 
-            GameObject instance = (GameObject)PrefabUtility.InstantiatePrefab(prefabToSpawn, transform);
+            GameObject instance = Instantiate(prefabToSpawn, transform);
             instance.transform.position = hit.point;
 
             float yAngle = Random.Range(randomYRotation.x, randomYRotation.y);
@@ -78,5 +74,4 @@ public class VegetationSpawner : MonoBehaviour
         Gizmos.color = Color.red;
         Gizmos.DrawWireCube(transform.position + new Vector3(boundsX.magnitude / 2, 0, boundsZ.magnitude / 2), new Vector3(boundsX.magnitude, 1, boundsZ.magnitude));
     }
-#endif
 }
