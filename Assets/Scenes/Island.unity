@@ -155,7 +155,7 @@ MonoBehaviour:
   minSpawnY: 0
   raycastStartY: 50
   seed: 42
-  secondsToWait: 60
+  secondsToWait: 5
   player: {fileID: 1089920194}
   nextWaveTime: {fileID: 1323100465}
 --- !u!4 &19250482

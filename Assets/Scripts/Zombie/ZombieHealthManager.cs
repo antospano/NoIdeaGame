@@ -27,6 +27,8 @@ public class ZombieHealthManager : MonoBehaviour
             ThrowableDamage throwableDamage = other.GetComponent<ThrowableDamage>();
             health -= throwableDamage.damage;
 
+            GetComponent<ZombieMovementManager>().ApplyKnockback(transform.forward * -throwableDamage.pushForce / 2f);
+
             GameObject particle = Instantiate<GameObject>(deathParticle, transform.position, transform.rotation);
             Destroy(particle, 1f);
             Destroy(other.gameObject);

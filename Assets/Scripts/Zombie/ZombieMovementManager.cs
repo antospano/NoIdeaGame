@@ -9,11 +9,10 @@ public class ZombieMovementManager : MonoBehaviour
     [SerializeField] private Transform player;
     [SerializeField] private float speed = 2f;
     private const float G = 9.81f;
-    private CharacterController cc;
     private Rigidbody rb;
     private Animator animator;
     private Vector3 direction;
-    //private Vector3 knockbackVelocity = Vector3.zero;
+    private Vector3 knockbackVelocity = Vector3.zero;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -32,20 +31,20 @@ public class ZombieMovementManager : MonoBehaviour
 
     void FixedUpdate()
     {
-        rb.linearVelocity = new Vector3(direction.normalized.x * speed, 
+        rb.linearVelocity = new Vector3(direction.normalized.x * speed + knockbackVelocity.x, 
         rb.linearVelocity.y, 
-        direction.normalized.z * speed);
+        direction.normalized.z * speed + knockbackVelocity.z);
 
-        //knockbackVelocity = Vector3.Lerp(knockbackVelocity, Vector3.zero, 10f * Time.fixedDeltaTime);
+        knockbackVelocity = Vector3.Lerp(knockbackVelocity, Vector3.zero, 10f * Time.fixedDeltaTime);
     }
 
     public void SetPlayer(Transform player)
     {
         this.player = player;
     }
-/*
+
     public void ApplyKnockback(Vector3 force)
     {
         knockbackVelocity += force;
-    } */
+    }
 }

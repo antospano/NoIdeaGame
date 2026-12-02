@@ -59,7 +59,7 @@ public class WeaponShootManager : MonoBehaviour
 
                 ZombieHealthManager healthManager = hit.collider.GetComponent<ZombieHealthManager>();
 
-                //hit.collider.GetComponent<ZombieMovementManager>().ApplyKnockback(direction.normalized * pushForcePerPellet);
+                hit.collider.GetComponent<ZombieMovementManager>().ApplyKnockback(direction.normalized * pushForcePerPellet / 3f);
 
                 if (healthManager != null)
                 {
