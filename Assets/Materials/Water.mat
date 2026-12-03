@@ -143,7 +143,7 @@ Material:
     - _Refraction_XY_Scale: {r: 4.82, g: 2.19, b: 0, a: 0}
     - _Shallow_Color: {r: 0.21764857, g: 0.5518636, b: 0.6320754, a: 0.7803922}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
-    - _Teal: {r: 0.1462264, g: 0.6868664, b: 1, a: 1}
+    - _Teal: {r: 0.41491634, g: 0.58943796, b: 0.7924528, a: 1}
     - _White: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -22,9 +22,6 @@ public class MeshGenerator : MonoBehaviour
     private Mesh mesh;
     private Vector3[] vertices;
     private int[] triangles;
-    private Color[] colors;
-    //private float minTerrainHeight = float.MaxValue;
-    //private float maxTerrainHeight = float.MinValue;
 
     void Start()
     {
@@ -36,7 +33,6 @@ public class MeshGenerator : MonoBehaviour
 
         GetComponent<MeshCollider>().sharedMesh = mesh;
 
-        //Physics.SyncTransforms();
         int i = 0;
         foreach(VegetationSpawner spawner in vegetationSpawners)
         {
@@ -53,7 +49,6 @@ public class MeshGenerator : MonoBehaviour
         }
     }
 
- //FOR TESTING PURPOSES ONLY
     void OnValidate()
     {
         if (!testMode) return;
@@ -115,18 +110,6 @@ public class MeshGenerator : MonoBehaviour
             }
             vert++;
         }
-/*
-        colors = new Color[vertices.Length];
-
-        for(int i = 0, z = 0; z < zSize + 1; z++)
-        {
-            for (int x = 0; x < xSize + 1; x++)
-            {
-                float height = Mathf.InverseLerp(minTerrainHeight, maxTerrainHeight, vertices[i].y);
-                colors[i] = gradient.Evaluate(height);
-                i++;
-            }
-        } */
     }
 
     void UpdateMesh()
@@ -135,7 +118,6 @@ public class MeshGenerator : MonoBehaviour
 
         mesh.vertices = vertices;
         mesh.triangles = triangles;
-        //mesh.colors = colors;
 
         mesh.RecalculateNormals();
     }
