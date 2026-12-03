@@ -24,6 +24,7 @@ public class WeaponShootManager : MonoBehaviour
     [Header("Visual")]
     [SerializeField] private TrailRenderer trailRenderer;
     [SerializeField] private float trailSpeed;
+    [SerializeField] private float shellExpulsionForce = 3f;
     private bool canShoot = true;
     private Vector3 cameraYOffset = new Vector3(0, 0.05f, 0);
 
@@ -75,6 +76,13 @@ public class WeaponShootManager : MonoBehaviour
             }
 
             SpawnTrail(muzzleTransform.position, endPoint);
+        }
+
+        for (int i = 0; i < 2; i++)
+        {
+            GameObject _shell = Instantiate(shell, transform.position, transform.rotation);
+            _shell.GetComponent<Rigidbody>().AddForce(transform.forward * shellExpulsionForce, ForceMode.Impulse);
+            Destroy(_shell, 3f);
         }
         
         StartCoroutine(sliderManager.FillSlider(1 / fireRate));

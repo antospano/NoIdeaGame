@@ -198,7 +198,7 @@ MonoBehaviour:
   inputManager: {fileID: 1349704273}
   sliderManager: {fileID: 2106158583}
   inventory: {fileID: 1349704276}
-  shell: {fileID: 0}
+  shell: {fileID: 6037576945085516026, guid: d105e48ad48cc4226b414b88a73c8697, type: 3}
   item: {fileID: 11400000, guid: b7b0a4c72704d4a6c940527505093f8d, type: 2}
   spreadHalfAngle: 5
   damagePerPellet: 3
@@ -213,6 +213,7 @@ MonoBehaviour:
     m_Bits: 128
   trailRenderer: {fileID: 6947221754834117128, guid: 6b485403947534c0f8428a1355ed264b, type: 3}
   trailSpeed: 180
+  shellExpulsionForce: 3
 --- !u!1 &223197625
 GameObject:
   m_ObjectHideFlags: 0
@@ -635,11 +636,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3074686027685414541, guid: 61f7aa06f3f2d4b7589c05b685dd5c74, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 11.5
+      value: 8.38
       objectReference: {fileID: 0}
     - target: {fileID: 3074686027685414541, guid: 61f7aa06f3f2d4b7589c05b685dd5c74, type: 3}
       propertyPath: m_LocalPosition.z
       value: 86.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3175312619084595728, guid: 61f7aa06f3f2d4b7589c05b685dd5c74, type: 3}
+      propertyPath: m_SlopeLimit
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 6686084974479879236, guid: 61f7aa06f3f2d4b7589c05b685dd5c74, type: 3}
       propertyPath: m_LocalPosition.x
