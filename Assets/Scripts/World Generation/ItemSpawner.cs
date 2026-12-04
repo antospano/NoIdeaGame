@@ -1,9 +1,11 @@
+using FishNet;
+using FishNet.Object;
 using UnityEngine;
 
-public class ItemSpawner : MonoBehaviour
+public class ItemSpawner : NetworkBehaviour
 {
     [Header("Prefab & Area")]
-    [SerializeField] private GameObject prefabToSpawn;
+    [SerializeField] private NetworkObject prefabToSpawn;
     [SerializeField] private int spawnAttempts = 100;
     [SerializeField] private Vector2 boundsX = new Vector2(-50f, 50f);
     [SerializeField] private Vector2 boundsZ = new Vector2(-50f, 50f);
@@ -13,10 +15,11 @@ public class ItemSpawner : MonoBehaviour
     [SerializeField] private float raycastStartY = 50f;
 
     [Header("Randomization")]
-    [SerializeField] private int seed = 42;
+    private int seed;
 
-    public void SpawnAll()
+    public void SpawnAll(int seed)
     {
+        this.seed = seed;
         ClearAll();
 
         if (prefabToSpawn == null) return;
@@ -35,7 +38,8 @@ public class ItemSpawner : MonoBehaviour
             if (hit.point.y < minSpawnY)
                 continue;
 
-            GameObject instance = Instantiate(prefabToSpawn, transform);
+            NetworkObject instance = Instantiate(prefabToSpawn, transform);
+            InstanceFinder.ServerManager.Spawn(instance);
             instance.transform.position = hit.point + new Vector3(0, .4f, 0);
         }
     }
@@ -45,6 +49,7 @@ public class ItemSpawner : MonoBehaviour
         for (int i = transform.childCount - 1; i >= 0; i--)
         {
             DestroyImmediate(transform.GetChild(i).gameObject);
+            InstanceFinder.ServerManager.Despawn(transform.GetChild(i).gameObject);
         }
     }
 

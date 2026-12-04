@@ -1,12 +1,13 @@
+using FishNet.Object;
 using UnityEngine;
 
 [RequireComponent(typeof(MeshFilter))]
-public class MeshGenerator : MonoBehaviour
+public class MeshGenerator : NetworkBehaviour
 {
     [SerializeField] private int xSize = 100;
     [SerializeField] private int zSize = 100;
     [Header("Noise Settings")]
-    [SerializeField, Range(0, 100)] private int seed = 42;
+    //[SerializeField, Range(0, 100)] private int seed = 42;
     [SerializeField] private float noiseScale = 0.05f;
     [SerializeField] private float heightMultiplier = 5f;
     [SerializeField] private int octaves = 4;
@@ -15,16 +16,35 @@ public class MeshGenerator : MonoBehaviour
     //[SerializeField] private Gradient gradient;
     [SerializeField] private float falloffStart = 3f;
     [SerializeField] private float falloffEnd = 2.2f;
-    [SerializeField] private bool testMode;
     [SerializeField] private AnimationCurve heightCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
     [SerializeField] VegetationSpawner[] vegetationSpawners;
     [SerializeField] ItemSpawner[] itemSpawners;
     private Mesh mesh;
     private Vector3[] vertices;
     private int[] triangles;
+    private int seed;
 
-    public void Start()
+    public override void OnStartServer()
     {
+        base.OnStartServer();
+
+        seed = Random.Range(0, int.MaxValue);
+        GenerateIsland(seed);
+
+        ThrowObserversRpc(seed);
+    }
+
+    [ObserversRpc(BufferLast = true)]
+    private void ThrowObserversRpc(int seed)
+    {
+        if (IsServerInitialized) return;
+
+        GenerateIsland(seed);
+    }
+
+    private void GenerateIsland(int seed)
+    {
+        this.seed = seed;
         mesh = new Mesh();
         GetComponent<MeshFilter>().mesh = mesh;
 
@@ -33,35 +53,16 @@ public class MeshGenerator : MonoBehaviour
 
         GetComponent<MeshCollider>().sharedMesh = mesh;
 
-        int i = 0;
         foreach(VegetationSpawner spawner in vegetationSpawners)
         {
-            spawner.SetSeed(seed + i);
+            spawner.SetSeed(seed);
             spawner.SpawnAll();
-            i++;
         }
 
-        foreach(ItemSpawner spawner in itemSpawners)
+        for (int i = 0; i < itemSpawners.Length; i++)
         {
-            spawner.SetSeed(seed + i);
-            spawner.SpawnAll();
-            i++;
+            itemSpawners[i].SpawnAll(seed + i + 1);
         }
-    }
-
-    void OnValidate()
-    {
-        if (!testMode) return;
-
-        xSize = Mathf.Max(1, xSize);
-        zSize = Mathf.Max(1, zSize);
-        octaves = Mathf.Max(1, octaves);
-        lacunarity = Mathf.Max(1f, lacunarity);
-    
-        if (!Application.isPlaying || mesh == null) return;
-    
-        CreateShape();
-        UpdateMesh();
     }
 
     void CreateShape()

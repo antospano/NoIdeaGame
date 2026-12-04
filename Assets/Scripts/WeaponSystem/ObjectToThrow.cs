@@ -24,39 +24,21 @@ public class ObjectToThrow : NetworkBehaviour
         canThrow = true;
     }
 
-    public float GetThrowForce()
-    {
-        return throwable.throwForce;
-    }
-
-    public float GetWaitToInstantiate()
-    {
-        return throwable.waitToInstantiate;
-    }
-
-    public float GetObjectDamage()
-    {
-        return throwable.name == "Baguette" ? GetComponent<StaleBaguetteManager>().GetCurrentDamage() : throwable.damage;
-    }
-
-    public string getThrowableName()
-    {
-        return throwable.name;
-    }
-
-    public void HasBeenThrown()
-    {
-        hasBeenThrown = true;
-    }
-
     void Update()
     {
         if (!IsOwner) return;
-
+        
         if (inputManager.isAttacking && canThrow && inventory.HasItem(thrownItem.id))
         {
             canThrow = false;
             Vector3 dir = (mainCamera.transform.forward + cameraYOffset).normalized;
+
+            InstantiateObject(transform.position, transform.rotation, dir);
+            inventory.DecreaseItemQuantity(thrownItem.id, 1);
+
+            StartCoroutine(sliderManager.FillSlider(throwable.waitToInstantiate));
+            StartCoroutine(Delay());
+
             ThrowServerRpc(transform.position, transform.rotation, dir);
         }
     }
@@ -70,20 +52,23 @@ public class ObjectToThrow : NetworkBehaviour
     [ObserversRpc]
     private void ThrowObserversRpc(Vector3 pos, Quaternion rot, Vector3 dir)
     {
-        GameObject newObj = Instantiate<GameObject>(objectToThrow, pos, rot);
+        if (IsOwner) return;
+        
+        InstantiateObject(pos, rot, dir);
+        
+    }
+
+    private void InstantiateObject(Vector3 pos, Quaternion rot, Vector3 dir)
+    {
+        GameObject newObj = Instantiate(objectToThrow.gameObject, pos, rot);
+        //Spawn(newObj);
         newObj.tag = "Object";
 
-        Rigidbody newRb = newObj.GetComponent<Rigidbody>();
+        Rigidbody newRb = newObj.gameObject.GetComponent<Rigidbody>();
         newRb.AddForce(dir * throwable.throwForce * Time.fixedDeltaTime, ForceMode.Impulse);
         newRb.useGravity = true;
         newObj.GetComponent<Collider>().isTrigger = false;
         Destroy(newObj, waitToDestroy);
-
-        if (IsOwner)
-        {
-            StartCoroutine(sliderManager.FillSlider(throwable.waitToInstantiate));
-            StartCoroutine(Delay());
-        }
     }
 
     private IEnumerator Delay()

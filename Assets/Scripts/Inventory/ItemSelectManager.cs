@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using FishNet.Object;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -18,7 +19,7 @@ public struct ItemInHandId
     public string doubleBarrelShotgunId;
 }
 
-public class ItemSelectManager : MonoBehaviour
+public class ItemSelectManager : NetworkBehaviour
 {
     [SerializeField] private ItemInHand itemsAvailable;
     [SerializeField] private ItemInHandId itemIds;
@@ -30,14 +31,22 @@ public class ItemSelectManager : MonoBehaviour
     private List<InventorySlot> inventoryUISlots;
     private int currentSlot = 0;
 
-    void Start()
+    public override void OnStartClient()
     {
+        if (!IsOwner)
+        {
+            enabled = false;
+            return;
+        }
+
         inventoryUISlots = inventory.GetInventoryUISlots();
         inventoryUISlots[currentSlot].gameObject.GetComponent<Image>().color = selectedSlotColor;
     }
 
     void Update()
     {
+        if (!IsOwner) return;
+
         float rawScroll = Mouse.current.scroll.ReadValue().y;
 
         if (rawScroll != 0)
@@ -53,10 +62,25 @@ public class ItemSelectManager : MonoBehaviour
         }
 
         string selectedItemId = inventoryUISlots[currentSlot].itemId;
-
+/*
         itemsAvailable.baguette.SetActive(selectedItemId == itemIds.baguetteId);
-        itemsAvailable.doubleBarrelShotgun.SetActive(selectedItemId == itemIds.doubleBarrelShotgunId);
+        itemsAvailable.doubleBarrelShotgun.SetActive(selectedItemId == itemIds.doubleBarrelShotgunId); */
+
+        ThrowServerRpc(selectedItemId);
 
         hasWeaponInHand = inventoryUISlots[currentSlot].itemId != "";
+    }
+
+    [ServerRpc]
+    private void ThrowServerRpc(string selectedItemId)
+    {
+        ThrowObserversRpc(selectedItemId);
+    }
+
+    [ObserversRpc]
+    private void ThrowObserversRpc(string selectedItemId)
+    {
+        itemsAvailable.baguette.SetActive(selectedItemId == itemIds.baguetteId);
+        itemsAvailable.doubleBarrelShotgun.SetActive(selectedItemId == itemIds.doubleBarrelShotgunId);
     }
 }

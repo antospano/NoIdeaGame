@@ -279,6 +279,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThrowableDamage
   <damage>k__BackingField: 4
+  <pushForce>k__BackingField: 30
 --- !u!4 &5547630234540415118 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0cc87407cc1274790985200bc5ab7280, type: 3}

@@ -85,6 +85,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0cc87407cc1274790985200bc5ab7280, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7136363659962239143}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0cc87407cc1274790985200bc5ab7280, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3229374289303047680}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0cc87407cc1274790985200bc5ab7280, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1159647816135646471}
   m_SourcePrefab: {fileID: 100100000, guid: 0cc87407cc1274790985200bc5ab7280, type: 3}
 --- !u!1 &5103605502079303319 stripped
 GameObject:
@@ -143,3 +149,76 @@ MonoBehaviour:
     y: 0
     z: 0
   speed: 100
+--- !u!114 &3229374289303047680
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5103605502079303319}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26b716c41e9b56b4baafaf13a523ba2e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishNet.Runtime::FishNet.Object.NetworkObject
+  _localLevelOfDetailCalculationType: 0
+  _useLevelOfDetail: 0
+  _useRootLevelOfDetail: 1
+  NetworkObserver: {fileID: 0}
+  _enablePrediction: 0
+  _predictionType: 0
+  _localReconcileCorrectionType: 2
+  _graphicalObject: {fileID: 0}
+  _detachGraphicalObject: 0
+  _enableStateForwarding: 1
+  _networkTransform: {fileID: 0}
+  _ownerInterpolation: 1
+  _ownerSmoothedProperties: 255
+  _adaptiveInterpolation: 3
+  _spectatorSmoothedProperties: 255
+  _spectatorInterpolation: 2
+  _enableTeleport: 0
+  _teleportThreshold: 1
+  <PrefabId>k__BackingField: 11
+  <SpawnableCollectionId>k__BackingField: 0
+  <AssetPathHash>k__BackingField: 11365137934755424457
+  SceneId: 0
+  SerializedTransformProperties:
+    Position: {x: -5.73, y: -4.496, z: -8.42}
+    Rotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
+    Scale: {x: 0.15, y: 0.75, z: 0.15}
+    IsValid: 1
+  <IsNested>k__BackingField: 0
+  WasActiveDuringEdit: 0
+  WasActiveDuringEdit_Set1: 1
+  <ComponentIndex>k__BackingField: 0
+  <PredictedSpawn>k__BackingField: {fileID: 0}
+  <PredictedOwner>k__BackingField: {fileID: 0}
+  NetworkBehaviours:
+  - {fileID: 1159647816135646471}
+  InitializedParentNetworkBehaviour: {fileID: 0}
+  InitializedNestedNetworkObjects: []
+  RuntimeParentNetworkBehaviour: {fileID: 0}
+  RuntimeChildNetworkBehaviours: []
+  _isNetworked: 1
+  _isSpawnable: 1
+  _isGlobal: 0
+  _initializeOrder: 0
+  _preventDespawnOnDisconnect: 0
+  _defaultDespawnType: 0
+  _initializedTimestamp: -8584052172176922838
+--- !u!114 &1159647816135646471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5103605502079303319}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a6a39c46bf52104ba8efe3100bce3f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishNet.Runtime::FishNet.Object.EmptyNetworkBehaviour
+  _componentIndexCache: 0
+  _addedNetworkObject: {fileID: 3229374289303047680}
+  _networkObjectCache: {fileID: 3229374289303047680}
