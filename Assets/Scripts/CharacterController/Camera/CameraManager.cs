@@ -14,13 +14,12 @@ public class CameraManager : NetworkBehaviour
     private float minVerticalRotationClampValue = -90f;
     private float maxVerticalRotationClampValue = 90f;
     private float sensitivityDivider = 100;
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+
+    public override void OnStartClient()
     {
-        /*
+        base.OnStartClient();
         Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false; */
+        Cursor.visible = false;
     }
 
     // Update is called once per frame

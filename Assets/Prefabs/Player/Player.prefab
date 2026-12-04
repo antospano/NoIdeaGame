@@ -204,6 +204,10 @@ PrefabInstance:
       propertyPath: SerializedTransformProperties.Rotation.z
       value: 0.016964264
       objectReference: {fileID: 0}
+    - target: {fileID: 8704905746847763787, guid: 8d7776c846c1940c9975e5435caee156, type: 3}
+      propertyPath: _addedNetworkObject
+      value: 
+      objectReference: {fileID: 1889911553721706996}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -776,6 +780,7 @@ MonoBehaviour:
   itemSelectManager: {fileID: 6786585525118996489}
   animator: {fileID: 4318094515527260753}
   networkAnimator: {fileID: 0}
+  mainCamera: {fileID: 0}
   lookInputAirMovementDivider: 50
 --- !u!114 &2562302012513416232
 MonoBehaviour:

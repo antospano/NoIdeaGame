@@ -11,6 +11,7 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private ItemSelectManager itemSelectManager;
     [SerializeField] private Animator animator;
     [SerializeField] private NetworkAnimator networkAnimator;
+    [SerializeField] private Camera mainCamera;
     [SerializeField, Range(1f, 100f)] private float lookInputAirMovementDivider = 50f;
     private Vector3 movement;
     private float speed;
@@ -23,7 +24,7 @@ public class PlayerController : NetworkBehaviour
         if (!IsOwner)
             return;
 
-        transform.rotation = Quaternion.Euler(0f, Camera.main.transform.eulerAngles.y, 0f);
+        transform.rotation = Quaternion.Euler(0f, mainCamera.transform.eulerAngles.y, 0f);
 
         switch (stateManager.playerState)
         {

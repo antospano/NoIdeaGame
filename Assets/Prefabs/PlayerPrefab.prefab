@@ -306,6 +306,10 @@ PrefabInstance:
       value: -8584052060090140908
       objectReference: {fileID: 0}
     - target: {fileID: 2175590873903873952, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 222771378723660211}
+    - target: {fileID: 2175590873903873952, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
       propertyPath: networkAnimator
       value: 
       objectReference: {fileID: 5962909610600328711}
@@ -327,7 +331,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2835069308072153862, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3176128656169798076, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
       propertyPath: m_LocalPosition.x
@@ -411,7 +415,7 @@ PrefabInstance:
       objectReference: {fileID: 2362402761933397090}
     - target: {fileID: 5892239615128764482, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
       propertyPath: WasActiveDuringEdit
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6534023945189993286, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
       propertyPath: WasActiveDuringEdit
