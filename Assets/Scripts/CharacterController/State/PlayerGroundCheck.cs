@@ -1,7 +1,8 @@
 using System;
+using FishNet.Object;
 using UnityEngine;
 
-public class PlayerGroundCheck : MonoBehaviour
+public class PlayerGroundCheck : NetworkBehaviour
 {
     [field: SerializeField] public Transform groundCheck { get; private set; }
     [field: SerializeField] public float radius {get; private set; } = .2f;
@@ -11,6 +12,9 @@ public class PlayerGroundCheck : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (!IsOwner)
+            return;
+            
         isGrounded = Physics.CheckSphere(groundCheck.position, radius, groundLayer);
     }
 }

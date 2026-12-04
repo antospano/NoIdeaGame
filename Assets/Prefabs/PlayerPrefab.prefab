@@ -9,6 +9,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6817463049565458905}
+  - component: {fileID: 2362402761933397090}
+  - component: {fileID: 1710183217198682745}
+  - component: {fileID: 6595417172819830907}
   m_Layer: 0
   m_Name: PlayerPrefab
   m_TagString: Untagged
@@ -34,6 +37,96 @@ Transform:
   - {fileID: 9205147537050950888}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2362402761933397090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8649912476098215959}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26b716c41e9b56b4baafaf13a523ba2e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishNet.Runtime::FishNet.Object.NetworkObject
+  _localLevelOfDetailCalculationType: 0
+  _useLevelOfDetail: 0
+  _useRootLevelOfDetail: 1
+  NetworkObserver: {fileID: 0}
+  _enablePrediction: 0
+  _predictionType: 0
+  _localReconcileCorrectionType: 2
+  _graphicalObject: {fileID: 0}
+  _detachGraphicalObject: 0
+  _enableStateForwarding: 1
+  _networkTransform: {fileID: 0}
+  _ownerInterpolation: 1
+  _ownerSmoothedProperties: 255
+  _adaptiveInterpolation: 3
+  _spectatorSmoothedProperties: 255
+  _spectatorInterpolation: 2
+  _enableTeleport: 0
+  _teleportThreshold: 1
+  <PrefabId>k__BackingField: 6
+  <SpawnableCollectionId>k__BackingField: 0
+  <AssetPathHash>k__BackingField: 10997954889358815689
+  SceneId: 0
+  SerializedTransformProperties:
+    Position: {x: -2.7624, y: -4.70526, z: -14.76076}
+    Rotation: {x: 0, y: 0, z: 0, w: 1}
+    Scale: {x: 1, y: 1, z: 1}
+    IsValid: 1
+  <IsNested>k__BackingField: 0
+  WasActiveDuringEdit: 0
+  WasActiveDuringEdit_Set1: 1
+  <ComponentIndex>k__BackingField: 0
+  <PredictedSpawn>k__BackingField: {fileID: 0}
+  <PredictedOwner>k__BackingField: {fileID: 0}
+  NetworkBehaviours:
+  - {fileID: 1710183217198682745}
+  InitializedParentNetworkBehaviour: {fileID: 0}
+  InitializedNestedNetworkObjects: []
+  RuntimeParentNetworkBehaviour: {fileID: 0}
+  RuntimeChildNetworkBehaviours: []
+  _isNetworked: 1
+  _isSpawnable: 1
+  _isGlobal: 0
+  _initializeOrder: 0
+  _preventDespawnOnDisconnect: 0
+  _defaultDespawnType: 0
+  _initializedTimestamp: -8584052669926721928
+--- !u!114 &1710183217198682745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8649912476098215959}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a6a39c46bf52104ba8efe3100bce3f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishNet.Runtime::FishNet.Object.EmptyNetworkBehaviour
+  _componentIndexCache: 0
+  _addedNetworkObject: {fileID: 2362402761933397090}
+  _networkObjectCache: {fileID: 2362402761933397090}
+--- !u!114 &6595417172819830907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8649912476098215959}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cdf9fca04e8342f6961bc5a20ab4fbd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerNetworkSetup
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 2362402761933397090}
+  _networkObjectCache: {fileID: 0}
+  cameraHolder: {fileID: 8304809586024545646}
+  playerCanvas: {fileID: 4572537702098028632}
 --- !u!1001 &5015313162856928693
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -50,6 +143,18 @@ PrefabInstance:
       propertyPath: playerInput
       value: 
       objectReference: {fileID: 7336793880374277088}
+    - target: {fileID: 692795236758984512, guid: 5b3d177915f034dd58fb8c5f2af8ed96, type: 3}
+      propertyPath: _addedNetworkObject
+      value: 
+      objectReference: {fileID: 2362402761933397090}
+    - target: {fileID: 917665140343219327, guid: 5b3d177915f034dd58fb8c5f2af8ed96, type: 3}
+      propertyPath: WasActiveDuringEdit
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 917665140343219327, guid: 5b3d177915f034dd58fb8c5f2af8ed96, type: 3}
+      propertyPath: _initializedTimestamp
+      value: -8584052656574331768
+      objectReference: {fileID: 0}
     - target: {fileID: 1824035244204800497, guid: 5b3d177915f034dd58fb8c5f2af8ed96, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.2524
@@ -94,14 +199,29 @@ PrefabInstance:
       propertyPath: m_Name
       value: CameraHolder
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 6084911912412641930, guid: 5b3d177915f034dd58fb8c5f2af8ed96, type: 3}
+      propertyPath: WasActiveDuringEdit
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 917665140343219327, guid: 5b3d177915f034dd58fb8c5f2af8ed96, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5b3d177915f034dd58fb8c5f2af8ed96, type: 3}
+--- !u!20 &222771378723660211 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 5084152610213016582, guid: 5b3d177915f034dd58fb8c5f2af8ed96, type: 3}
+  m_PrefabInstance: {fileID: 5015313162856928693}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &6686084974479879236 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1824035244204800497, guid: 5b3d177915f034dd58fb8c5f2af8ed96, type: 3}
+  m_PrefabInstance: {fileID: 5015313162856928693}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8304809586024545646 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3952301123560138971, guid: 5b3d177915f034dd58fb8c5f2af8ed96, type: 3}
   m_PrefabInstance: {fileID: 5015313162856928693}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5070674069206501320
@@ -112,6 +232,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6817463049565458905}
     m_Modifications:
+    - target: {fileID: 556146734954410088, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
+      propertyPath: _addedNetworkObject
+      value: 
+      objectReference: {fileID: 2362402761933397090}
+    - target: {fileID: 556146734954410088, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
+      propertyPath: _networkObjectCache
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1889911553721706996, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
+      propertyPath: WasActiveDuringEdit
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2175590873903873952, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
+      propertyPath: _addedNetworkObject
+      value: 
+      objectReference: {fileID: 2362402761933397090}
+    - target: {fileID: 2175590873903873952, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
+      propertyPath: _networkObjectCache
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2562302012513416232, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
+      propertyPath: _addedNetworkObject
+      value: 
+      objectReference: {fileID: 2362402761933397090}
+    - target: {fileID: 2562302012513416232, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
+      propertyPath: _networkObjectCache
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 3398090730181492786, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
       propertyPath: 'inventoryUISlots.Array.data[0]'
       value: 
@@ -128,18 +276,42 @@ PrefabInstance:
       propertyPath: 'inventoryUISlots.Array.data[3]'
       value: 
       objectReference: {fileID: 5336480174622975172}
+    - target: {fileID: 5290742644290860610, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
+      propertyPath: WasActiveDuringEdit
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5290742644290860610, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
+      propertyPath: _initializedTimestamp
+      value: -8584052656574331768
+      objectReference: {fileID: 0}
+    - target: {fileID: 5464753817774471373, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 222771378723660211}
     - target: {fileID: 5464753817774471373, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
       propertyPath: sliderManager
       value: 
       objectReference: {fileID: 3701519045272472355}
+    - target: {fileID: 5464753817774471373, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
+      propertyPath: _addedNetworkObject
+      value: 
+      objectReference: {fileID: 2362402761933397090}
+    - target: {fileID: 6534023945189993286, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
+      propertyPath: WasActiveDuringEdit
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6595211780402884804, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
+      propertyPath: _addedNetworkObject
+      value: 
+      objectReference: {fileID: 2362402761933397090}
+    - target: {fileID: 6595211780402884804, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
+      propertyPath: _networkObjectCache
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 6786585525118996489, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
       propertyPath: sliderManager
       value: 
       objectReference: {fileID: 3701519045272472355}
-    - target: {fileID: 7475426970154376191, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
-      propertyPath: m_Name
-      value: Player
-      objectReference: {fileID: 0}
     - target: {fileID: 7851425159941275973, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.3034
@@ -180,28 +352,129 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8096085332251827512, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
+      propertyPath: WasActiveDuringEdit
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 7453512827221889081, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7475426970154376191, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8483985715954714839}
+    - targetCorrespondingSourceObject: {fileID: 7475426970154376191, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5893867584896925850}
   m_SourcePrefab: {fileID: 100100000, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
+--- !u!1 &2441137959147904055 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7475426970154376191, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
+  m_PrefabInstance: {fileID: 5070674069206501320}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8483985715954714839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2441137959147904055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2836e36774ca1c4bbbee976e17b649c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishNet.Runtime::FishNet.Component.Transforming.NetworkTransform
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 2362402761933397090}
+  _networkObjectCache: {fileID: 0}
+  _componentConfiguration: 0
+  _synchronizeParent: 0
+  _packing:
+    Position: 1
+    Rotation: 1
+    Scale: 0
+  _useScaledTime: 1
+  _interpolation: 2
+  _extrapolation: 2
+  _enableTeleport: 0
+  _teleportThreshold: 1
+  _clientAuthoritative: 1
+  _sendToOwner: 1
+  _useLevelOfDetail: 0
+  _interval: 1
+  _synchronizePosition: 1
+  _positionSensitivity: 0.001
+  _positionSnapping:
+    X: 0
+    Y: 0
+    Z: 0
+  _synchronizeRotation: 1
+  _rotationSnapping:
+    X: 0
+    Y: 0
+    Z: 0
+  _synchronizeScale: 1
+  _scaleSensitivity: 0.001
+  _scaleSnapping:
+    X: 0
+    Y: 0
+    Z: 0
+--- !u!114 &5893867584896925850
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2441137959147904055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8cac635f24954048aad3a6ff9110beb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishNet.Runtime::FishNet.Component.Animating.NetworkAnimator
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 6657718522206727740}
+  _networkObjectCache: {fileID: 0}
+  IgnoredParameters: []
+  _animator: {fileID: 9057393223844371865}
+  _synchronizeWhenDisabled: 0
+  _smoothFloats: 1
+  _interpolation: 2
+  _clientAuthoritative: 1
+  _sendToOwner: 0
 --- !u!4 &3074686027685414541 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7851425159941275973, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
   m_PrefabInstance: {fileID: 5070674069206501320}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6657718522206727740 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1889911553721706996, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
+  m_PrefabInstance: {fileID: 5070674069206501320}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2441137959147904055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26b716c41e9b56b4baafaf13a523ba2e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishNet.Runtime::FishNet.Object.NetworkObject
 --- !u!114 &7336793880374277088 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2562302012513416232, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
   m_PrefabInstance: {fileID: 5070674069206501320}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 2441137959147904055}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d0f8f52d15cbc477caa790208647b381, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInput
+--- !u!95 &9057393223844371865 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 4318094515527260753, guid: b00d731783aad4500a2729ec926e33ed, type: 3}
+  m_PrefabInstance: {fileID: 5070674069206501320}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7366155146846266588
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -325,6 +598,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 631629b20eadb49d88c2d0ab5e94b0de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThrowSliderManager
+--- !u!1 &4572537702098028632 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6434867356074093700, guid: 49b3c38d0a6f843cba3d54c19c60fbaf, type: 3}
+  m_PrefabInstance: {fileID: 7366155146846266588}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &5336480174622975172 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3186062978466103320, guid: 49b3c38d0a6f843cba3d54c19c60fbaf, type: 3}

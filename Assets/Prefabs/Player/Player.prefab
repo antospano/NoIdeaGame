@@ -276,9 +276,6 @@ PrefabInstance:
       addedObject: {fileID: 3383504351883544358}
     - targetCorrespondingSourceObject: {fileID: 5167586877583114804, guid: 0a2ab861de0cc4007a6b42f911de12a6, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7453512827221889081}
-    - targetCorrespondingSourceObject: {fileID: 5167586877583114804, guid: 0a2ab861de0cc4007a6b42f911de12a6, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 5464753817774471373}
   m_SourcePrefab: {fileID: 100100000, guid: 0a2ab861de0cc4007a6b42f911de12a6, type: 3}
 --- !u!198 &7867701718445885647 stripped
@@ -318,19 +315,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 1
---- !u!114 &7453512827221889081
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8102803096366963756}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f326a414f05624377ab5bbc7d95098b0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ThrowableDamage
-  <damage>k__BackingField: 4
 --- !u!114 &5464753817774471373
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -343,6 +327,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af4eb3f1d88c64957a449965166b37e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectToThrow
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 1889911553721706996}
+  _networkObjectCache: {fileID: 0}
   throwable: {fileID: 11400000, guid: 2a1d09288c46f4172b9a7be460e7d01f, type: 2}
   inputManager: {fileID: 2562302012513416232}
   sliderManager: {fileID: 0}
@@ -350,6 +337,7 @@ MonoBehaviour:
   objectToThrow: {fileID: 5167586877583114804, guid: 0a2ab861de0cc4007a6b42f911de12a6, type: 3}
   inventory: {fileID: 3398090730181492786}
   thrownItem: {fileID: 11400000, guid: 33f36d41718544f27969dedd1da7bac6, type: 2}
+  mainCamera: {fileID: 0}
 --- !u!4 &8879164221440591510 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5547630234540415118, guid: 0a2ab861de0cc4007a6b42f911de12a6, type: 3}
@@ -629,6 +617,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c83410714e6874569b547725a27399a6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7660162492740191704}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c83410714e6874569b547725a27399a6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1889911553721706996}
   m_SourcePrefab: {fileID: 100100000, guid: c83410714e6874569b547725a27399a6, type: 3}
 --- !u!1 &7475426970154376191 stripped
 GameObject:
@@ -669,6 +660,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b46cc0054202154f7902726178b303a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  _componentIndexCache: 0
+  _addedNetworkObject: {fileID: 1889911553721706996}
+  _networkObjectCache: {fileID: 0}
   <cc>k__BackingField: {fileID: 7660162492740191704}
   <playerConfig>k__BackingField: {fileID: 11400000, guid: 761b21d6add320dae8ad2f3253a7fe22, type: 2}
   playerInput: {fileID: 2562302012513416232}
@@ -688,6 +682,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0f8f52d15cbc477caa790208647b381, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInput
+  _componentIndexCache: 1
+  _addedNetworkObject: {fileID: 1889911553721706996}
+  _networkObjectCache: {fileID: 0}
   _moveAction: Move
   _jumpAction: Jump
   _lookAction: Look
@@ -704,6 +701,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2d3da3c6feb46b7f92988b8b90c5344, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStateManager
+  _componentIndexCache: 2
+  _addedNetworkObject: {fileID: 1889911553721706996}
+  _networkObjectCache: {fileID: 0}
   playerInput: {fileID: 2562302012513416232}
   <groundCheck>k__BackingField: {fileID: 556146734954410088}
 --- !u!114 &556146734954410088
@@ -718,6 +718,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72c301d53b623c4028dd566e8ca542b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerGroundCheck
+  _componentIndexCache: 3
+  _addedNetworkObject: {fileID: 1889911553721706996}
+  _networkObjectCache: {fileID: 0}
   <groundCheck>k__BackingField: {fileID: 2623776223171281491}
   <radius>k__BackingField: 0.35
   groundLayer:
@@ -788,6 +791,63 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 1.02, z: 0}
+--- !u!114 &1889911553721706996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7475426970154376191}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26b716c41e9b56b4baafaf13a523ba2e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishNet.Runtime::FishNet.Object.NetworkObject
+  _localLevelOfDetailCalculationType: 0
+  _useLevelOfDetail: 0
+  _useRootLevelOfDetail: 1
+  NetworkObserver: {fileID: 0}
+  _enablePrediction: 0
+  _predictionType: 0
+  _localReconcileCorrectionType: 2
+  _graphicalObject: {fileID: 0}
+  _detachGraphicalObject: 0
+  _enableStateForwarding: 1
+  _networkTransform: {fileID: 0}
+  _ownerInterpolation: 1
+  _ownerSmoothedProperties: 255
+  _adaptiveInterpolation: 3
+  _spectatorSmoothedProperties: 255
+  _spectatorInterpolation: 2
+  _enableTeleport: 0
+  _teleportThreshold: 1
+  <PrefabId>k__BackingField: 65535
+  <SpawnableCollectionId>k__BackingField: 0
+  <AssetPathHash>k__BackingField: 5306845881338098766
+  SceneId: 0
+  SerializedTransformProperties:
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0, w: 0}
+    Scale: {x: 0, y: 0, z: 0}
+    IsValid: 0
+  <IsNested>k__BackingField: 0
+  WasActiveDuringEdit: 0
+  WasActiveDuringEdit_Set1: 1
+  <ComponentIndex>k__BackingField: 0
+  <PredictedSpawn>k__BackingField: {fileID: 0}
+  <PredictedOwner>k__BackingField: {fileID: 0}
+  NetworkBehaviours: []
+  InitializedParentNetworkBehaviour: {fileID: 0}
+  InitializedNestedNetworkObjects: []
+  RuntimeParentNetworkBehaviour: {fileID: 0}
+  RuntimeChildNetworkBehaviours: []
+  _isNetworked: 1
+  _isSpawnable: 1
+  _isGlobal: 0
+  _initializeOrder: 0
+  _preventDespawnOnDisconnect: 0
+  _defaultDespawnType: 0
+  _initializedTimestamp: 0
 --- !u!4 &7851425159941275973 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c83410714e6874569b547725a27399a6, type: 3}

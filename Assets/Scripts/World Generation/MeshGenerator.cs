@@ -23,7 +23,7 @@ public class MeshGenerator : MonoBehaviour
     private Vector3[] vertices;
     private int[] triangles;
 
-    void Start()
+    public void Start()
     {
         mesh = new Mesh();
         GetComponent<MeshFilter>().mesh = mesh;

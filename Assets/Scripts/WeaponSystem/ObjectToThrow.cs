@@ -1,10 +1,11 @@
 using System.Collections;
+using FishNet.Object;
 using UnityEngine;
 
 /// <summary>
 /// Every object must have a collider set to 'trigger' and a rigidbody with the 'gravity' turned off.
 /// </summary>
-public class ObjectToThrow : MonoBehaviour
+public class ObjectToThrow : NetworkBehaviour
 {
     [SerializeField] private Throwable throwable;
     [SerializeField] private PlayerInputManager inputManager;
@@ -13,6 +14,7 @@ public class ObjectToThrow : MonoBehaviour
     [SerializeField] private GameObject objectToThrow;
     [SerializeField] private Inventory inventory;
     [SerializeField] private Item thrownItem;
+    [SerializeField] private Camera mainCamera;
     private bool canThrow = true;
     public bool hasBeenThrown { get; private set; } = false;
     private Vector3 cameraYOffset = new Vector3(0, .12f, 0);
@@ -49,28 +51,43 @@ public class ObjectToThrow : MonoBehaviour
 
     void Update()
     {
+        if (!IsOwner) return;
+
         if (inputManager.isAttacking && canThrow && inventory.HasItem(thrownItem.id))
         {
-            StartCoroutine(ThrowObject(objectToThrow, transform.position, transform.rotation));
-            inventory.DecreaseItemQuantity(thrownItem.id, 1);
+            canThrow = false;
+            Vector3 dir = (mainCamera.transform.forward + cameraYOffset).normalized;
+            ThrowServerRpc(transform.position, transform.rotation, dir);
         }
     }
 
-    private IEnumerator ThrowObject(GameObject obj, Vector3 pos, Quaternion rot)
+    [ServerRpc]
+    private void ThrowServerRpc(Vector3 pos, Quaternion rot, Vector3 dir)
     {
-        canThrow = false;
+        ThrowObserversRpc(pos, rot, dir);
+    }
 
-        GameObject newObj = Instantiate<GameObject>(obj, pos, rot);
+    [ObserversRpc]
+    private void ThrowObserversRpc(Vector3 pos, Quaternion rot, Vector3 dir)
+    {
+        GameObject newObj = Instantiate<GameObject>(objectToThrow, pos, rot);
         newObj.tag = "Object";
 
         Rigidbody newRb = newObj.GetComponent<Rigidbody>();
-        newRb.AddForce((Camera.main.transform.forward + cameraYOffset).normalized * throwable.throwForce * Time.fixedDeltaTime, ForceMode.Impulse);
+        newRb.AddForce(dir * throwable.throwForce * Time.fixedDeltaTime, ForceMode.Impulse);
         newRb.useGravity = true;
         newObj.GetComponent<Collider>().isTrigger = false;
         Destroy(newObj, waitToDestroy);
 
-        StartCoroutine(sliderManager.FillSlider(throwable.waitToInstantiate));
+        if (IsOwner)
+        {
+            StartCoroutine(sliderManager.FillSlider(throwable.waitToInstantiate));
+            StartCoroutine(Delay());
+        }
+    }
 
+    private IEnumerator Delay()
+    {
         yield return new WaitForSeconds(throwable.waitToInstantiate);
         canThrow = true;
     }

@@ -1,8 +1,9 @@
 using System;
+using FishNet.Object;
 using Unity.Mathematics;
 using UnityEngine;
 
-public class CameraManager : MonoBehaviour
+public class CameraManager : NetworkBehaviour
 {
     [SerializeField] private Transform player;
     [SerializeField] private PlayerInputManager playerInput;
@@ -17,13 +18,17 @@ public class CameraManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        /*
         Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        Cursor.visible = false; */
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (!IsOwner)
+            return;
+            
         transform.position = new Vector3(player.position.x, player.position.y + verticalOffset, player.position.z);
 
         xRotation -= playerInput.lookInput.y * (sensitivity / sensitivityDivider);

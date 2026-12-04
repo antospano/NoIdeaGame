@@ -1,6 +1,7 @@
+using FishNet.Object;
 using UnityEngine;
 
-public class PlayerStateManager : MonoBehaviour
+public class PlayerStateManager : NetworkBehaviour
 {
     [SerializeField] private PlayerInputManager playerInput;
     [field: SerializeField] public PlayerGroundCheck groundCheck { get; private set; }
@@ -9,6 +10,9 @@ public class PlayerStateManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (!IsOwner)
+            return;
+            
         if (!groundCheck.isGrounded)
         {
             playerState = PlayerState.isOnAir;

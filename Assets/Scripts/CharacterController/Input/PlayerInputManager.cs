@@ -1,11 +1,12 @@
 using System;
+using FishNet.Object;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
 /// This class works best with the default InputSystem configured actions "move", "jump" and "look".
 /// </summary>
-public class PlayerInputManager : MonoBehaviour
+public class PlayerInputManager : NetworkBehaviour
 {
     [SerializeField] private string _moveAction = "Move";
     [SerializeField] private string _jumpAction = "Jump";
@@ -24,8 +25,16 @@ public class PlayerInputManager : MonoBehaviour
     public bool isJumping { get; private set; } = false;
     public bool isAttacking { get; private set; } = false;
 
-    void OnEnable()
+    public override void OnStartClient()
     {
+        base.OnStartClient();
+
+        if (!IsOwner)
+        {
+            enabled = false;
+            return;
+        }
+        
         moveAction = InputSystem.actions.FindAction(_moveAction);
         jumpAction = InputSystem.actions.FindAction(_jumpAction);
         lookAction = InputSystem.actions.FindAction(_lookAction);
@@ -34,6 +43,9 @@ public class PlayerInputManager : MonoBehaviour
 
     void Update()
     {
+        if (!IsOwner)
+            return;
+
         _moveInput = moveAction.ReadValue<Vector2>();
         
         moveInput = Vector2.Lerp(moveInput, _moveInput, lerpSpeed * Time.deltaTime);

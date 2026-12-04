@@ -1,6 +1,7 @@
 using UnityEngine;
+using FishNet.Object;
 
-public class PlayerController : MonoBehaviour
+public class PlayerController : NetworkBehaviour
 {
     [field: SerializeField] public CharacterController cc { get; private set; }
     [field: SerializeField] public PlayerConfig playerConfig { get; private set; }
@@ -17,6 +18,9 @@ public class PlayerController : MonoBehaviour
     
     void Update()
     {
+        if (!IsOwner)
+            return;
+
         transform.rotation = Quaternion.Euler(0f, Camera.main.transform.eulerAngles.y, 0f);
 
         switch (stateManager.playerState)
@@ -48,6 +52,9 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
+        if (!IsOwner)
+            return;
+            
         xMovement = playerInput.moveInput.x * speed;
         yMovement = playerInput.moveInput.y * speed;
 
