@@ -1,8 +1,10 @@
-using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
+using FishNet.Object;
 using TMPro;
+using UnityEngine;
 
-public class ZombieSpawner : MonoBehaviour
+public class ZombieSpawner : NetworkBehaviour
 {
     [Header("Prefab & Area")]
     [SerializeField] private GameObject prefabToSpawn;
@@ -14,29 +16,68 @@ public class ZombieSpawner : MonoBehaviour
     [SerializeField] private float minSpawnY = 0f;
     [SerializeField] private float raycastStartY = 50f;
 
-    [Header("Randomization")]
+    [Header("Randomization & Wave")]
     [SerializeField] private int seed = 42;
     [SerializeField] private float secondsToWait = 10f;
-    [SerializeField] private Transform player;
     [SerializeField] private TextMeshProUGUI nextWaveTime;
+
+    private readonly List<NetworkObject> spawnedZombies = new List<NetworkObject>();
     private bool hasSpawned = false;
+
+    public override void OnStartServer()
+    {
+        base.OnStartServer();
+        ClearAll();
+        seed = Random.Range(0, 100000);
+        hasSpawned = false;
+    }
+
+    public override void OnStopServer()
+    {
+        base.OnStopServer();
+        StopAllCoroutines();
+        hasSpawned = false;
+    }
+
+    void Update()
+    {
+        if (!IsServerInitialized) return;
+
+        if (!hasSpawned)
+        {
+            StartCoroutine(SpawnAll());
+        }
+    }
 
     public IEnumerator SpawnAll()
     {
         hasSpawned = true;
+
         float timeLeft = secondsToWait;
+        int lastSecond = -1;
+
         while (timeLeft > 0f)
         {
-            if (nextWaveTime != null)
-                nextWaveTime.text = Mathf.CeilToInt(timeLeft).ToString();
-    
+            int currentSecond = Mathf.CeilToInt(timeLeft);
+            if (currentSecond != lastSecond)
+            {
+                lastSecond = currentSecond;
+                UpdateWaveTimerRpc(currentSecond);
+            }
+
             timeLeft -= Time.deltaTime;
             yield return null;
         }
 
-        if (prefabToSpawn == null) yield break;
+        UpdateWaveTimerRpc(0);
 
-        Random.InitState(seed);
+        if (prefabToSpawn == null)
+        {
+            hasSpawned = false;
+            yield break;
+        }
+
+        Random.InitState(seed++);
 
         for (int i = 0; i < spawnAttempts; i++)
         {
@@ -51,34 +92,33 @@ public class ZombieSpawner : MonoBehaviour
                 continue;
 
             Vector3 spawnPos = hit.point + Vector3.up;
-            GameObject instance = Instantiate(prefabToSpawn, spawnPos, Quaternion.identity, transform);
-            instance.GetComponent<ZombieMovementManager>().SetPlayer(player);
+            GameObject instance = Instantiate(prefabToSpawn, spawnPos, Quaternion.identity);
+            Spawn(instance);
 
-            //instance.transform.position = hit.point + new Vector3(0, 1f, 0);
+            if (instance.TryGetComponent(out NetworkObject nob))
+                spawnedZombies.Add(nob);
         }
+
         hasSpawned = false;
     }
 
-    void Start()
+    [ObserversRpc(BufferLast = true)]
+    private void UpdateWaveTimerRpc(int secondsLeft)
     {
-        ClearAll();
-        seed = Random.Range(0, 1000);
-    }
-
-    void Update()
-    {
-        if (!hasSpawned)
-        {
-            StartCoroutine(SpawnAll());
-        }
+        if (nextWaveTime != null)
+            nextWaveTime.text = secondsLeft.ToString();
     }
 
     public void ClearAll()
     {
-        for (int i = transform.childCount - 1; i >= 0; i--)
+        if (!IsServerInitialized) return;
+
+        for (int i = spawnedZombies.Count - 1; i >= 0; i--)
         {
-            DestroyImmediate(transform.GetChild(i).gameObject);
+            if (spawnedZombies[i] != null && spawnedZombies[i].IsSpawned)
+                Despawn(spawnedZombies[i]);
         }
+        spawnedZombies.Clear();
     }
 
     public void SetSeed(int seed)

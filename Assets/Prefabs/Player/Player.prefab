@@ -219,17 +219,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4032713492571646617, guid: 8d7776c846c1940c9975e5435caee156, type: 3}
   m_PrefabInstance: {fileID: 2009999208447796005}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &4705405528219485937 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6532478701537748436, guid: 8d7776c846c1940c9975e5435caee156, type: 3}
-  m_PrefabInstance: {fileID: 2009999208447796005}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2835069308072153862}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26b716c41e9b56b4baafaf13a523ba2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: FishNet.Runtime::FishNet.Object.NetworkObject
 --- !u!1001 &4018341846516014616
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -440,7 +429,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjectToThrow
   _componentIndexCache: 1
   _addedNetworkObject: {fileID: 1889911553721706996}
-  _networkObjectCache: {fileID: 8525032456932681918}
+  _networkObjectCache: {fileID: 0}
   throwable: {fileID: 11400000, guid: 2a1d09288c46f4172b9a7be460e7d01f, type: 2}
   inputManager: {fileID: 2562302012513416232}
   sliderManager: {fileID: 0}
@@ -449,17 +438,6 @@ MonoBehaviour:
   inventory: {fileID: 3398090730181492786}
   thrownItem: {fileID: 11400000, guid: 33f36d41718544f27969dedd1da7bac6, type: 2}
   mainCamera: {fileID: 0}
---- !u!114 &8525032456932681918 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4722863431236548262, guid: 0a2ab861de0cc4007a6b42f911de12a6, type: 3}
-  m_PrefabInstance: {fileID: 4018341846516014616}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8102803096366963756}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26b716c41e9b56b4baafaf13a523ba2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: FishNet.Runtime::FishNet.Object.NetworkObject
 --- !u!4 &8879164221440591510 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5547630234540415118, guid: 0a2ab861de0cc4007a6b42f911de12a6, type: 3}
@@ -797,6 +775,7 @@ MonoBehaviour:
   stateManager: {fileID: 6595211780402884804}
   itemSelectManager: {fileID: 6786585525118996489}
   animator: {fileID: 4318094515527260753}
+  networkAnimator: {fileID: 0}
   lookInputAirMovementDivider: 50
 --- !u!114 &2562302012513416232
 MonoBehaviour:
@@ -977,8 +956,8 @@ MonoBehaviour:
   - {fileID: 6945535827410738115}
   InitializedParentNetworkBehaviour: {fileID: 0}
   InitializedNestedNetworkObjects:
-  - {fileID: 8525032456932681918}
-  - {fileID: 4705405528219485937}
+  - {fileID: 0}
+  - {fileID: 0}
   RuntimeParentNetworkBehaviour: {fileID: 0}
   RuntimeChildNetworkBehaviours: []
   _isNetworked: 1

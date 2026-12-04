@@ -1,28 +1,36 @@
 using System.Collections;
-using System.Collections.Generic;
-using GameKit.Dependencies.Utilities.ObjectPooling;
+using FishNet.Connection;
+using FishNet.Object;
 using UnityEngine;
-using UnityEngine.UIElements;
 
-public class ZombieSpawnManager : MonoBehaviour
+public class ZombieSpawnManager : NetworkBehaviour
 {
     [SerializeField] private Vector2 zoneSize = new Vector2(1f, 1f);
-    [SerializeField] private Transform player;
-    [SerializeField] private GameObject zombiePrefab;
-    [SerializeField, Range(1, 100)] private int spawnRate;
-    [SerializeField, Range(1, 10)] private int zombieWaveNumber;
-    [SerializeField, Range(1, 30)] private int playerDistanceToSpawn;
+    [SerializeField] private NetworkObject zombiePrefab;
+    [SerializeField, Range(1, 100)] private int spawnRate = 10;
+    [SerializeField, Range(1, 10)] private int zombieWaveNumber = 3;
+    [SerializeField, Range(1, 30)] private int playerDistanceToSpawn = 5;
+
     private Color gizmosColor = Color.seaGreen;
     private Vector3 pos;
     private bool hasSpawned = false;
 
-    void Start()
+    public override void OnStartServer()
     {
+        base.OnStartServer();
         pos = transform.position;
+    }
+
+    void OnDisable()
+    {
+        StopAllCoroutines();
+        hasSpawned = false;
     }
 
     void Update()
     {
+        if (!IsServerInitialized) return;
+
         if (!hasSpawned)
         {
             StartCoroutine(SpawnZombie());
@@ -32,20 +40,40 @@ public class ZombieSpawnManager : MonoBehaviour
     private IEnumerator SpawnZombie()
     {
         hasSpawned = true;
-        yield return new WaitForSeconds(100 / spawnRate);
-        
-        for (int i = 0; i < zombieWaveNumber; i++)
-        {
-            Vector3 zombiePos = new Vector3(pos.x + Random.Range(-zoneSize.x / 2, zoneSize.x / 2),
-            pos.y + 1,
-            pos.z + Random.Range(-zoneSize.y / 2, zoneSize.y / 2));
+        yield return new WaitForSeconds(100f / spawnRate);
 
-            if (Vector3.Distance(zombiePos, player.position) > playerDistanceToSpawn)
+        if (zombiePrefab != null && IsServerInitialized)
+        {
+            for (int i = 0; i < zombieWaveNumber; i++)
             {
-                Instantiate<GameObject>(zombiePrefab, zombiePos, player.transform.rotation).GetComponent<ZombieMovementManager>().SetPlayer(player);
+                Vector3 zombiePos = new Vector3(
+                    pos.x + Random.Range(-zoneSize.x / 2f, zoneSize.x / 2f),
+                    pos.y + 1f,
+                    pos.z + Random.Range(-zoneSize.y / 2f, zoneSize.y / 2f)
+                );
+
+                if (IsFarEnoughFromPlayers(zombiePos))
+                {
+                    NetworkObject zombie = Instantiate(zombiePrefab, zombiePos, Quaternion.identity);
+                    Spawn(zombie);
+                }
             }
         }
+
         hasSpawned = false;
+    }
+
+    private bool IsFarEnoughFromPlayers(Vector3 candidatePos)
+    {
+        foreach (NetworkConnection conn in ServerManager.Clients.Values)
+        {
+            if (conn.FirstObject == null) continue;
+
+            if (Vector3.Distance(candidatePos, conn.FirstObject.transform.position) <= playerDistanceToSpawn)
+                return false;
+        }
+
+        return true;
     }
 
     void OnDrawGizmos()

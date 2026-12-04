@@ -1,61 +1,85 @@
+using FishNet.Object;
 using UnityEngine;
 
-public class ZombieHealthManager : MonoBehaviour
+public class ZombieHealthManager : NetworkBehaviour
 {
     [SerializeField] private float health = 20.0f;
     [SerializeField] private GameObject deathParticle;
     [SerializeField] private GameObject ragdoll;
-    private GameObject ragdollInstance = null;
 
-    // Update is called once per frame
-    void Update()
-    {
-        if (health <= 0)
-        {
-            //ragdollInstance = Instantiate<GameObject>(ragdoll, transform.position, transform.rotation);
-
-            //obj.GetComponent<Rigidbody>().AddForce(transform.forward * -600, ForceMode.Impulse);
-            Destroy(ragdollInstance, 5f);
-            Destroy(gameObject);
-        }
-    }
+    private bool isDead = false;
 
     void OnTriggerEnter(Collider other)
     {
-        if (other != null && other.tag == "Object")
+        if (other == null || !other.CompareTag("Object")) return;
+
+        ThrowableDamage throwableDamage = other.GetComponent<ThrowableDamage>();
+        Destroy(other.gameObject);
+
+        // Only the server processes damage and death
+        if (!IsServerInitialized || isDead || throwableDamage == null) return;
+
+        Vector3 knockback = transform.forward * (-throwableDamage.pushForce / 2f);
+        GetComponent<ZombieMovementManager>().ApplyKnockback(knockback);
+
+        Vector3 deathForce = transform.forward * -throwableDamage.pushForce;
+        ApplyDamageOnServer(throwableDamage.damage, deathForce);
+    }
+
+    // Called by WeaponShootManager on the owning client (or directly on server)
+    public GameObject DecreaseHealth(int amount, Vector3 deathPushForce = default)
+    {
+        if (IsServerInitialized)
+            ApplyDamageOnServer(amount, deathPushForce);
+        else
+            DecreaseHealthServerRpc(amount, deathPushForce);
+
+        // Ragdoll spawns via ObserversRpc for everyone; returning null keeps WeaponShootManager safe
+        return null;
+    }
+
+    [ServerRpc(RequireOwnership = false)]
+    private void DecreaseHealthServerRpc(int amount, Vector3 deathPushForce)
+    {
+        ApplyDamageOnServer(amount, deathPushForce);
+    }
+
+    private void ApplyDamageOnServer(float amount, Vector3 deathPushForce)
+    {
+        if (isDead) return;
+
+        health -= amount;
+        SpawnHitParticleObserversRpc();
+
+        if (health <= 0f)
         {
-            ThrowableDamage throwableDamage = other.GetComponent<ThrowableDamage>();
-            health -= throwableDamage.damage;
-
-            GetComponent<ZombieMovementManager>().ApplyKnockback(transform.forward * -throwableDamage.pushForce / 2f);
-
-            GameObject particle = Instantiate<GameObject>(deathParticle, transform.position, transform.rotation);
-            Destroy(particle, 1f);
-            Destroy(other.gameObject);
-
-            if (health <= 0)
-            {
-                ragdollInstance = Instantiate<GameObject>(ragdoll, transform.position, transform.rotation);
-
-                foreach(Rigidbody rb in ragdollInstance.GetComponentsInChildren<Rigidbody>())
-                {
-                    rb.AddForce(transform.forward * -throwableDamage.pushForce, ForceMode.Impulse);
-                }
-            }
+            isDead = true;
+            SpawnRagdollObserversRpc(transform.position, transform.rotation, deathPushForce);
+            Despawn(); // Cleanly removes the zombie across all clients
         }
     }
 
-    public GameObject DecreaseHealth(int amount)
+    [ObserversRpc]
+    private void SpawnHitParticleObserversRpc()
     {
-        health -= amount;
-        GameObject particle = Instantiate<GameObject>(deathParticle, transform.position, transform.rotation);
+        if (deathParticle == null) return;
+        GameObject particle = Instantiate(deathParticle, transform.position, transform.rotation);
         Destroy(particle, 1f);
+    }
 
-        if (health <= 0 && ragdollInstance == null)
+    [ObserversRpc]
+    private void SpawnRagdollObserversRpc(Vector3 pos, Quaternion rot, Vector3 pushForce)
+    {
+        if (ragdoll == null) return;
+
+        GameObject ragdollInstance = Instantiate(ragdoll, pos, rot);
+        if (pushForce != Vector3.zero)
         {
-            return ragdollInstance = Instantiate<GameObject>(ragdoll, transform.position, transform.rotation);
+            foreach (Rigidbody rb in ragdollInstance.GetComponentsInChildren<Rigidbody>())
+            {
+                rb.AddForce(pushForce, ForceMode.Impulse);
+            }
         }
-
-        return null;
+        Destroy(ragdollInstance, 5f);
     }
 }

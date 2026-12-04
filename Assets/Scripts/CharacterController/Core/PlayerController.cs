@@ -1,5 +1,6 @@
 using UnityEngine;
 using FishNet.Object;
+using FishNet.Component.Animating;
 
 public class PlayerController : NetworkBehaviour
 {
@@ -9,6 +10,7 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private PlayerStateManager stateManager;
     [SerializeField] private ItemSelectManager itemSelectManager;
     [SerializeField] private Animator animator;
+    [SerializeField] private NetworkAnimator networkAnimator;
     [SerializeField, Range(1f, 100f)] private float lookInputAirMovementDivider = 50f;
     private Vector3 movement;
     private float speed;
@@ -42,7 +44,7 @@ public class PlayerController : NetworkBehaviour
             
             case PlayerState.isJumping:
             verticalSpeed = playerConfig.jumpSpeed;
-            animator.SetTrigger("Jump");
+            networkAnimator.SetTrigger("Jump");
             break;
         }
 

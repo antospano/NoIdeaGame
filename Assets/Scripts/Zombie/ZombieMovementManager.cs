@@ -1,36 +1,59 @@
 using System;
+using FishNet.Connection;
+using FishNet.Object;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.LightTransport;
 using Random = UnityEngine.Random;
 
-public class ZombieMovementManager : MonoBehaviour
+public class ZombieMovementManager : NetworkBehaviour
 {
-    [SerializeField] private Transform player;
     [SerializeField] private float speed = 2f;
-    private const float G = 9.81f;
     private Rigidbody rb;
     private Animator animator;
     private Vector3 direction;
     private Vector3 knockbackVelocity = Vector3.zero;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody>();
     }
 
+    public override void OnStartClient()
+    {
+        base.OnStartClient();
+
+        if (!IsServerInitialized && rb != null)
+            rb.isKinematic = true;
+    }
+
     // Update is called once per frame
     void Update()
     {
-        direction = player.position - transform.position;
+        if (!IsServerInitialized) return;
 
-        transform.rotation = Quaternion.LookRotation(new Vector3(direction.normalized.x, 0, direction.normalized.z));
-        animator.SetBool("isRunning", rb.linearVelocity.magnitude > 1);
+        Transform closestPlayer = GetClosestPlayer();
+
+        if (closestPlayer == null)
+        {
+            direction = Vector3.zero;
+            animator.SetBool("isRunning", false);
+            return;
+        }
+
+        direction = closestPlayer.position - transform.position;
+        direction.y = 0f;
+
+        if (direction.sqrMagnitude > 0.001f)
+            transform.rotation = Quaternion.LookRotation(direction);
+
+        animator.SetBool("isRunning", rb.linearVelocity.magnitude > 1f);
     }
 
     void FixedUpdate()
     {
+        if (!IsServerInitialized) return;
+
         rb.linearVelocity = new Vector3(direction.normalized.x * speed + knockbackVelocity.x, 
         rb.linearVelocity.y, 
         direction.normalized.z * speed + knockbackVelocity.z);
@@ -38,12 +61,36 @@ public class ZombieMovementManager : MonoBehaviour
         knockbackVelocity = Vector3.Lerp(knockbackVelocity, Vector3.zero, 10f * Time.fixedDeltaTime);
     }
 
-    public void SetPlayer(Transform player)
+    private Transform GetClosestPlayer()
     {
-        this.player = player;
+        Transform closest = null;
+        float closestDistSqr = Mathf.Infinity;
+
+        foreach (Transform playerTransform in PlayerTracker.AllPlayers)
+        {
+            if (playerTransform == null) continue;
+
+            float distSqr = (playerTransform.position - transform.position).sqrMagnitude;
+            if (distSqr < closestDistSqr)
+            {
+                closestDistSqr = distSqr;
+                closest = playerTransform;
+            }
+        }
+
+        return closest;
     }
 
     public void ApplyKnockback(Vector3 force)
+    {
+        if (IsServerInitialized)
+            knockbackVelocity += force;
+        else
+            ApplyKnockbackServerRpc(force);
+    }
+
+    [ServerRpc(RequireOwnership = false)]
+    private void ApplyKnockbackServerRpc(Vector3 force)
     {
         knockbackVelocity += force;
     }

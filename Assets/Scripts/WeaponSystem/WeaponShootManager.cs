@@ -67,18 +67,14 @@ public class WeaponShootManager : NetworkBehaviour
 
                 ZombieHealthManager healthManager = hit.collider.GetComponent<ZombieHealthManager>();
 
-                hit.collider.GetComponent<ZombieMovementManager>().ApplyKnockback(direction.normalized * pushForcePerPellet / 3f);
+                if (hit.collider.TryGetComponent(out ZombieMovementManager movement))
+                {
+                    movement.ApplyKnockback(direction.normalized * pushForcePerPellet / 3f);
+                }
 
                 if (healthManager != null)
                 {
-                    GameObject ragdoll = healthManager.DecreaseHealth(damagePerPellet);
-                    if (ragdoll != null)
-                    {
-                        foreach(Rigidbody rb in ragdoll.GetComponentsInChildren<Rigidbody>())
-                        {
-                            rb.AddForce(direction.normalized * pushForcePerPellet, ForceMode.Impulse);
-                        }
-                    }
+                    healthManager.DecreaseHealth(damagePerPellet, direction.normalized * pushForcePerPellet);
                 }
             }
 
