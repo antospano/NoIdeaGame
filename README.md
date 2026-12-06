@@ -39,7 +39,7 @@ A chaotic multiplayer co-op zombie survival prototype built in **Unity**. Fight 
 ### Installation
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/antospano/NoIdeaGame.git](https://github.com/antospano/NoIdeaGame.git)
+   git clone https://github.com/antospano/NoIdeaGame.git
    ```
 2. Open the project folder in **Unity Hub**.
 3. Load the main scene and press **Play** (or build and run multiple instances to test multiplayer).
